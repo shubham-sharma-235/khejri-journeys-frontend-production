@@ -19,20 +19,19 @@ export function KhejriMark({ className, title }: { className?: string; title?: s
   );
 }
 
-export function Logo({ tone = "dark", className, onClick }: { tone?: "dark" | "light"; className?: string; onClick?: () => void }) {
+/** Wordmark: mark + name, with a small "Jaipur" line on larger screens. */
+export function Logo({ tone = "dark", className, onClick, stacked = false }: { tone?: "dark" | "light"; className?: string; onClick?: () => void; stacked?: boolean }) {
   return (
     <Link
       href="/"
       onClick={onClick}
-      className={cn("group inline-flex items-center gap-2.5", tone === "light" ? "text-ivory" : "text-forest", className)}
+      className={cn("group inline-flex items-center gap-2.5", stacked && "lg:flex-col lg:gap-1", tone === "light" ? "text-ivory" : "text-forest", className)}
       aria-label="Khejri Journeys — home"
     >
-      <KhejriMark className="h-9 w-9 shrink-0 transition-transform duration-500 ease-(--ease-premium) group-hover:-translate-y-0.5" />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.35rem] font-semibold tracking-[-0.01em] whitespace-nowrap sm:text-[1.45rem]">Khejri Journeys</span>
-        <span className={cn("mt-1 hidden text-[0.68rem] font-medium tracking-[0.06em] whitespace-nowrap min-[400px]:block", tone === "light" ? "text-ivory/80" : "text-stone")}>
-          Jaipur · Rajasthan · India
-        </span>
+      <KhejriMark className={cn("h-8 w-8 shrink-0 transition-transform duration-700 ease-(--ease-premium) group-hover:-translate-y-0.5", stacked && "lg:h-7 lg:w-7")} />
+      <span className={cn("flex flex-col leading-none", stacked && "lg:items-center")}>
+        <span className="font-display text-[1.4rem] font-medium tracking-[0.01em] whitespace-nowrap">Khejri Journeys</span>
+        <span className={cn("meta mt-1.5 hidden text-[0.56rem] tracking-[0.32em] min-[400px]:block", tone === "light" ? "text-ivory/75" : "text-stone")}>Jaipur · India</span>
       </span>
     </Link>
   );

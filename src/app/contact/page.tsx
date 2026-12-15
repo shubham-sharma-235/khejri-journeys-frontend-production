@@ -8,7 +8,7 @@ import { TrackedContactLink } from "@/components/ui/TrackedContactLink";
 import { DevNote } from "@/components/ui/DevNote";
 import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
 import { contactConfig, telHref } from "@/config/contact";
-import { contactFaqs } from "@/data/faqs";
+import { faqs } from "@/data/faqs";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -24,7 +24,11 @@ export default function ContactPage() {
       <PageIntro
         crumbs={[{ name: "Contact", href: "/contact" }]}
         eyebrow="Contact"
-        title="Let's start a conversation."
+        title={
+          <>
+            Let&rsquo;s start a <span className="italic">conversation.</span>
+          </>
+        }
         intro="Whether you have a detailed plan or just a feeling, we'd love to hear from you. WhatsApp is usually the quickest way to reach us."
       >
         <div className="mt-8 flex flex-wrap gap-3">
@@ -103,8 +107,8 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6">
-            <div className="rounded-card border border-line bg-white p-6 sm:p-10">
-              <h2 className="font-display text-4xl text-forest">Send us a message</h2>
+            <div className="border border-line bg-white p-7 sm:p-12">
+              <h2 className="display-md text-forest">Send us a message</h2>
               <p className="mt-2 text-stone">
                 Planning a full trip? The <Link href="/plan-your-trip" className="text-olive underline underline-offset-2">Plan Your Trip</Link> form helps us
                 prepare a more detailed proposal.
@@ -117,7 +121,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <FaqSection items={contactFaqs} className="bg-sand/45" title="Before you write" />
+      <FaqSection items={faqs} className="bg-sand/40" title="Before you write" structuredData />
     </>
   );
 }

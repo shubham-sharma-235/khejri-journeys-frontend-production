@@ -1,101 +1,896 @@
 {
-  "_readme": "Every image slot used on the site. Files are generated development placeholders (placeholder: true). Replace each file at the same path with licensed photography of the same subject and aspect ratio, update alt/credit if needed, and set placeholder to false. Regenerate placeholders with: npm run images:placeholders",
+  "_readme": "Every image slot used on the site. Files are generated development placeholders (placeholder: true). Replace each file at the same path with licensed photography of the same subject and aspect ratio, update alt/credit if needed, and set placeholder to false. Regenerate placeholders with: npm run images:placeholders Each slot may also carry a `dummy` photo: a hotlinked Freepik preview used only to judge the look while NEXT_PUBLIC_DUMMY_IMAGES is not 'false'. Dummy photos are NOT licensed for production use as hotlinks — download and license them (or replace them) before launch.",
   "images": {
-    "home-hero": { "src": "/images/home/hero-jaipur-fort.jpg", "width": 2400, "height": 1500, "scene": "fort", "mood": "golden", "seed": 11, "alt": "Hilltop fort above Jaipur glowing in the warm light of late afternoon", "brief": "Amber (Amer) Fort or Nahargarh above Jaipur at golden hour, wide, no crowds, natural colour" },
-    "home-intro": { "src": "/images/home/intro-pink-city.jpg", "width": 1200, "height": 1500, "scene": "facade", "mood": "warm", "seed": 12, "alt": "Latticed sandstone windows on a heritage façade in Jaipur's old city", "brief": "Close architectural detail of jharokha windows in Jaipur's walled city, soft morning light" },
-    "home-intro-detail": { "src": "/images/home/intro-artisan-hands.jpg", "width": 900, "height": 1100, "scene": "textile", "mood": "warm", "seed": 13, "alt": "An artisan's hands pressing a carved wooden block onto cotton fabric", "brief": "Hand block printing near Jaipur (Sanganer or Bagru), tight crop on hands and block, natural tones" },
-    "banner-custom": { "src": "/images/home/banner-desert-dunes.jpg", "width": 2400, "height": 1300, "scene": "dunes", "mood": "dusk", "seed": 14, "alt": "Soft sand dunes outside Jaisalmer at dusk with a lone camel on the ridge", "brief": "Thar desert dunes near Jaisalmer at dusk, minimal composition, wide panorama" },
-    "banner-final": { "src": "/images/home/banner-aravalli-road.jpg", "width": 2400, "height": 1400, "scene": "road", "mood": "dawn", "seed": 15, "alt": "A quiet road winding through the Aravalli hills in early morning light", "brief": "Rural Rajasthan road through Aravalli hills at sunrise, sense of a journey beginning" },
-
-    "dest-jaipur": { "src": "/images/destinations/jaipur.jpg", "width": 1600, "height": 2000, "scene": "facade", "mood": "rose", "seed": 21, "alt": "Honeycomb façade of pink sandstone windows in Jaipur", "brief": "Hawa Mahal façade or a pink-city street, portrait framing" },
-    "dest-udaipur": { "src": "/images/destinations/udaipur.jpg", "width": 1600, "height": 1100, "scene": "lake", "mood": "dusk", "seed": 22, "alt": "A white palace reflected in a still lake in Udaipur at dusk", "brief": "Lake Pichola and the City Palace or Jag Mandir at dusk" },
-    "dest-jodhpur": { "src": "/images/destinations/jodhpur.jpg", "width": 1600, "height": 2000, "scene": "bluecity", "mood": "day", "seed": 23, "alt": "Blue-washed houses of Jodhpur's old city beneath the fort", "brief": "Blue houses of Brahmpuri with Mehrangarh Fort above, portrait" },
-    "dest-jaisalmer": { "src": "/images/destinations/jaisalmer.jpg", "width": 1600, "height": 1100, "scene": "fort", "mood": "golden", "seed": 24, "alt": "Golden sandstone walls of the fort in Jaisalmer rising from the desert", "brief": "Jaisalmer Fort (Sonar Quila) in warm late light" },
-    "dest-pushkar": { "src": "/images/destinations/pushkar.jpg", "width": 1600, "height": 1100, "scene": "ghats", "mood": "dawn", "seed": 25, "alt": "Temple spires and bathing steps around the lake in Pushkar at sunrise", "brief": "Pushkar Lake ghats at sunrise, calm and respectful framing" },
-    "dest-agra": { "src": "/images/destinations/agra.jpg", "width": 1600, "height": 2000, "scene": "dome", "mood": "dawn", "seed": 26, "alt": "White marble domed mausoleum in Agra seen across gardens at dawn", "brief": "Taj Mahal at dawn from the gardens or from Mehtab Bagh, portrait" },
-    "dest-delhi": { "src": "/images/destinations/delhi.jpg", "width": 1600, "height": 1100, "scene": "arches", "mood": "day", "seed": 27, "alt": "Red sandstone arches of a Mughal-era monument in Delhi", "brief": "Humayun's Tomb arches or Qutub complex detail, quiet morning" },
-    "dest-ranthambore": { "src": "/images/destinations/ranthambore.jpg", "width": 1600, "height": 1100, "scene": "forest", "mood": "golden", "seed": 28, "alt": "Dry deciduous forest and a lake in Ranthambore in soft evening light", "brief": "Ranthambore landscape or a tiger photographed ethically from a safari vehicle" },
-    "dest-varanasi": { "src": "/images/destinations/varanasi.jpg", "width": 1600, "height": 2000, "scene": "river", "mood": "dawn", "seed": 29, "alt": "Wooden boats on the Ganges beside the ghats of Varanasi at first light", "brief": "Varanasi ghats from the river at sunrise, boats in foreground, portrait" },
-    "dest-kerala": { "src": "/images/destinations/kerala.jpg", "width": 1600, "height": 1100, "scene": "backwaters", "mood": "day", "seed": 30, "alt": "A traditional houseboat gliding along palm-lined backwaters in Kerala", "brief": "Kerala backwaters near Alleppey with a kettuvallam houseboat" },
-
-    "pkg-royal-rajasthan": { "src": "/images/packages/royal-rajasthan/hero.jpg", "width": 2400, "height": 1350, "scene": "lake", "mood": "golden", "seed": 31, "alt": "Palace on a lake in Udaipur in golden evening light", "brief": "Udaipur lake palace panorama, golden hour" },
-    "pkg-royal-rajasthan-1": { "src": "/images/packages/royal-rajasthan/gallery-1.jpg", "width": 1600, "height": 1067, "scene": "courtyard", "mood": "warm", "seed": 32, "alt": "Carved arches around a palace courtyard in Jaipur", "brief": "City Palace Jaipur courtyard detail" },
-    "pkg-royal-rajasthan-2": { "src": "/images/packages/royal-rajasthan/gallery-2.jpg", "width": 1200, "height": 1500, "scene": "bluecity", "mood": "golden", "seed": 33, "alt": "Jodhpur's blue lanes winding below the fort", "brief": "Jodhpur blue lane, portrait" },
-    "pkg-royal-rajasthan-3": { "src": "/images/packages/royal-rajasthan/gallery-3.jpg", "width": 1600, "height": 1067, "scene": "lanterns", "mood": "dusk", "seed": 34, "alt": "Lanterns glowing in a heritage hotel courtyard at night", "brief": "Heritage haveli courtyard lit at dusk" },
-
-    "pkg-golden-triangle": { "src": "/images/packages/golden-triangle/hero.jpg", "width": 2400, "height": 1350, "scene": "dome", "mood": "golden", "seed": 41, "alt": "Marble mausoleum in Agra reflected in a long garden pool", "brief": "Taj Mahal reflection pool, late light" },
-    "pkg-golden-triangle-1": { "src": "/images/packages/golden-triangle/gallery-1.jpg", "width": 1600, "height": 1067, "scene": "arches", "mood": "warm", "seed": 42, "alt": "Sandstone arcades of a Mughal monument in Delhi", "brief": "Humayun's Tomb or Red Fort arcade" },
-    "pkg-golden-triangle-2": { "src": "/images/packages/golden-triangle/gallery-2.jpg", "width": 1200, "height": 1500, "scene": "facade", "mood": "golden", "seed": 43, "alt": "Pink sandstone windows of Jaipur's old city", "brief": "Jaipur bazaar façade, portrait" },
-    "pkg-golden-triangle-3": { "src": "/images/packages/golden-triangle/gallery-3.jpg", "width": 1600, "height": 1067, "scene": "market", "mood": "day", "seed": 44, "alt": "Colourful fabric awnings over a bazaar lane in Old Delhi", "brief": "Old Delhi or Jaipur bazaar, colour without chaos" },
-
-    "pkg-desert-trails": { "src": "/images/packages/desert-trails/hero.jpg", "width": 2400, "height": 1350, "scene": "caravan", "mood": "dusk", "seed": 51, "alt": "A line of camels crossing desert dunes at sunset", "brief": "Camel caravan silhouette, Thar desert at sunset" },
-    "pkg-desert-trails-1": { "src": "/images/packages/desert-trails/gallery-1.jpg", "width": 1600, "height": 1067, "scene": "fort", "mood": "dawn", "seed": 52, "alt": "Desert fort walls catching the first light of morning", "brief": "Jaisalmer Fort at sunrise" },
-    "pkg-desert-trails-2": { "src": "/images/packages/desert-trails/gallery-2.jpg", "width": 1200, "height": 1500, "scene": "lanterns", "mood": "night", "seed": 53, "alt": "Lanterns lit at a desert camp under a starry sky", "brief": "Luxury desert camp at night" },
-    "pkg-desert-trails-3": { "src": "/images/packages/desert-trails/gallery-3.jpg", "width": 1600, "height": 1067, "scene": "bluecity", "mood": "dusk", "seed": 54, "alt": "Jodhpur's blue rooftops at dusk", "brief": "Jodhpur rooftops at dusk" },
-
-    "pkg-grand-rajasthan": { "src": "/images/packages/grand-rajasthan/hero.jpg", "width": 2400, "height": 1350, "scene": "hills", "mood": "golden", "seed": 61, "alt": "Fortified walls tracing the ridges of the Aravalli hills", "brief": "Kumbhalgarh or Amer walls along the Aravalli ridge, wide" },
-    "pkg-grand-rajasthan-1": { "src": "/images/packages/grand-rajasthan/gallery-1.jpg", "width": 1600, "height": 1067, "scene": "ghats", "mood": "dusk", "seed": 62, "alt": "Lakeside steps and temples at dusk", "brief": "Pushkar ghats at dusk" },
-    "pkg-grand-rajasthan-2": { "src": "/images/packages/grand-rajasthan/gallery-2.jpg", "width": 1200, "height": 1500, "scene": "courtyard", "mood": "golden", "seed": 63, "alt": "Carved stone balconies in a haveli in Jaisalmer", "brief": "Patwon ki Haveli detail, portrait" },
-    "pkg-grand-rajasthan-3": { "src": "/images/packages/grand-rajasthan/gallery-3.jpg", "width": 1600, "height": 1067, "scene": "dunes", "mood": "golden", "seed": 64, "alt": "Wind-shaped dunes near Jaisalmer", "brief": "Dune textures, late afternoon" },
-
-    "pkg-wildlife-heritage": { "src": "/images/packages/wildlife-heritage/hero.jpg", "width": 2400, "height": 1350, "scene": "forest", "mood": "dawn", "seed": 71, "alt": "Morning mist over forest and lake in Ranthambore", "brief": "Ranthambore lake and ruins in morning mist" },
-    "pkg-wildlife-heritage-1": { "src": "/images/packages/wildlife-heritage/gallery-1.jpg", "width": 1600, "height": 1067, "scene": "fort", "mood": "warm", "seed": 72, "alt": "Ancient fort ruins rising above the forest canopy", "brief": "Ranthambore Fort above the park" },
-    "pkg-wildlife-heritage-2": { "src": "/images/packages/wildlife-heritage/gallery-2.jpg", "width": 1200, "height": 1500, "scene": "forest", "mood": "golden", "seed": 73, "alt": "Sunlight through dry deciduous trees in a tiger reserve", "brief": "Forest track in Ranthambore, portrait" },
-    "pkg-wildlife-heritage-3": { "src": "/images/packages/wildlife-heritage/gallery-3.jpg", "width": 1600, "height": 1067, "scene": "dome", "mood": "day", "seed": 74, "alt": "White marble dome and minarets in Agra", "brief": "Taj Mahal from the side, clear morning" },
-
-    "pkg-luxury-retreat": { "src": "/images/packages/luxury-retreat/hero.jpg", "width": 2400, "height": 1350, "scene": "courtyard", "mood": "dusk", "seed": 81, "alt": "Candle-lit palace courtyard prepared for a private dinner", "brief": "Heritage palace hotel courtyard at dusk, understated luxury" },
-    "pkg-luxury-retreat-1": { "src": "/images/packages/luxury-retreat/gallery-1.jpg", "width": 1600, "height": 1067, "scene": "lake", "mood": "dawn", "seed": 82, "alt": "Morning on a palace terrace overlooking a lake", "brief": "Udaipur lakeside terrace, morning" },
-    "pkg-luxury-retreat-2": { "src": "/images/packages/luxury-retreat/gallery-2.jpg", "width": 1200, "height": 1500, "scene": "food", "mood": "warm", "seed": 83, "alt": "A traditional Rajasthani thali served on brass plates", "brief": "Rajasthani thali, top-down, natural light" },
-    "pkg-luxury-retreat-3": { "src": "/images/packages/luxury-retreat/gallery-3.jpg", "width": 1600, "height": 1067, "scene": "hills", "mood": "dusk", "seed": 84, "alt": "Fort on a hilltop above Jodhpur at dusk", "brief": "Mehrangarh at dusk from a rooftop" },
-
-    "pkg-spiritual-india": { "src": "/images/packages/spiritual-india/hero.jpg", "width": 2400, "height": 1350, "scene": "river", "mood": "dusk", "seed": 91, "alt": "Oil lamps floating on the Ganges at dusk in Varanasi", "brief": "Varanasi evening on the river, lamps and boats, respectful distance" },
-    "pkg-spiritual-india-1": { "src": "/images/packages/spiritual-india/gallery-1.jpg", "width": 1600, "height": 1067, "scene": "ghats", "mood": "golden", "seed": 92, "alt": "Stone steps leading down to the river in Varanasi", "brief": "Varanasi ghat steps, warm light" },
-    "pkg-spiritual-india-2": { "src": "/images/packages/spiritual-india/gallery-2.jpg", "width": 1200, "height": 1500, "scene": "lanterns", "mood": "warm", "seed": 93, "alt": "Brass lamps glowing during an evening prayer", "brief": "Aarti lamps close-up, portrait" },
-    "pkg-spiritual-india-3": { "src": "/images/packages/spiritual-india/gallery-3.jpg", "width": 1600, "height": 1067, "scene": "arches", "mood": "golden", "seed": 94, "alt": "Sunlit arches of a historic monument in Delhi", "brief": "Delhi monument arches" },
-
-    "pkg-southern-india": { "src": "/images/packages/southern-india/hero.jpg", "width": 2400, "height": 1350, "scene": "teahills", "mood": "day", "seed": 101, "alt": "Rolling tea plantations on the hills around Munnar", "brief": "Munnar tea estates, soft morning light" },
-    "pkg-southern-india-1": { "src": "/images/packages/southern-india/gallery-1.jpg", "width": 1600, "height": 1067, "scene": "backwaters", "mood": "golden", "seed": 102, "alt": "Houseboat on the backwaters near Alleppey at sunset", "brief": "Alleppey backwaters at sunset" },
-    "pkg-southern-india-2": { "src": "/images/packages/southern-india/gallery-2.jpg", "width": 1200, "height": 1500, "scene": "forest", "mood": "day", "seed": 103, "alt": "Lush green forest in the Western Ghats near Thekkady", "brief": "Periyar forest, portrait" },
-    "pkg-southern-india-3": { "src": "/images/packages/southern-india/gallery-3.jpg", "width": 1600, "height": 1067, "scene": "food", "mood": "day", "seed": 104, "alt": "A Kerala meal served on a banana leaf", "brief": "Kerala sadya on banana leaf" },
-
-    "exp-royal-heritage": { "src": "/images/experiences/royal-heritage.jpg", "width": 1600, "height": 1200, "scene": "courtyard", "mood": "golden", "seed": 111, "alt": "Ornate palace interiors with carved arches and soft light", "brief": "Palace interior, e.g. City Palace Udaipur or Jaipur" },
-    "exp-desert-adventures": { "src": "/images/experiences/desert-adventures.jpg", "width": 1600, "height": 1200, "scene": "caravan", "mood": "golden", "seed": 112, "alt": "Camels resting on the dunes of the Thar desert", "brief": "Camel safari in the Thar, late afternoon" },
-    "exp-wildlife-encounters": { "src": "/images/experiences/wildlife-encounters.jpg", "width": 1600, "height": 1200, "scene": "forest", "mood": "dusk", "seed": 113, "alt": "Forest clearing at the edge of a tiger reserve", "brief": "Ranthambore safari scene" },
-    "exp-local-culture": { "src": "/images/experiences/local-culture.jpg", "width": 1600, "height": 1200, "scene": "market", "mood": "warm", "seed": 114, "alt": "Bright fabric stalls in a Rajasthan bazaar", "brief": "Market lane with textiles, people respectfully photographed" },
-    "exp-cuisine": { "src": "/images/experiences/traditional-cuisine.jpg", "width": 1600, "height": 1200, "scene": "food", "mood": "golden", "seed": 115, "alt": "Bowls of regional dishes laid out for a home-cooked meal", "brief": "Home cooking session, dishes laid out" },
-    "exp-spiritual": { "src": "/images/experiences/spiritual-experiences.jpg", "width": 1600, "height": 1200, "scene": "ghats", "mood": "dawn", "seed": 116, "alt": "Quiet dawn at a lakeside temple", "brief": "Temple at dawn, calm, no intrusive portraits" },
-    "exp-art-craft": { "src": "/images/experiences/art-and-craft.jpg", "width": 1600, "height": 1200, "scene": "textile", "mood": "day", "seed": 117, "alt": "Hand block-printed textiles drying in the sun", "brief": "Block-printed fabric in Bagru or Sanganer" },
-    "exp-heritage-stays": { "src": "/images/experiences/luxury-heritage-stays.jpg", "width": 1600, "height": 1200, "scene": "lanterns", "mood": "dusk", "seed": 118, "alt": "Heritage hotel terrace lit by lanterns at dusk", "brief": "Heritage hotel terrace at dusk" },
-
-    "home-exp-heritage": { "src": "/images/home/experiences/heritage-palace.jpg", "width": 1000, "height": 1250, "scene": "facade", "mood": "golden", "seed": 121, "alt": "Carved palace windows in warm sandstone", "brief": "Palace detail, portrait" },
-    "home-exp-desert": { "src": "/images/home/experiences/desert-safari.jpg", "width": 1000, "height": 1250, "scene": "dunes", "mood": "golden", "seed": 122, "alt": "Footprints across a desert dune in late light", "brief": "Dune with footprints, portrait" },
-    "home-exp-wildlife": { "src": "/images/home/experiences/wildlife.jpg", "width": 1000, "height": 1250, "scene": "forest", "mood": "warm", "seed": 123, "alt": "Sunlit forest in a Rajasthan national park", "brief": "Ranthambore forest, portrait" },
-    "home-exp-culinary": { "src": "/images/home/experiences/culinary.jpg", "width": 1000, "height": 1250, "scene": "food", "mood": "dusk", "seed": 124, "alt": "Spices and small bowls arranged on a wooden table", "brief": "Spices and dishes, portrait" },
-    "home-exp-artisan": { "src": "/images/home/experiences/artisan.jpg", "width": 1000, "height": 1250, "scene": "textile", "mood": "golden", "seed": 125, "alt": "Indigo hand-printed fabric folded in a workshop", "brief": "Artisan workshop, portrait" },
-    "home-exp-spiritual": { "src": "/images/home/experiences/spiritual.jpg", "width": 1000, "height": 1250, "scene": "river", "mood": "golden", "seed": 126, "alt": "Boats on a sacred river at sunrise", "brief": "Ganges at sunrise, portrait" },
-    "home-exp-walking": { "src": "/images/home/experiences/walking-tour.jpg", "width": 1000, "height": 1250, "scene": "bluecity", "mood": "warm", "seed": 127, "alt": "A narrow old-city lane lined with blue houses", "brief": "Old-city lane, portrait" },
-    "home-exp-train": { "src": "/images/home/experiences/luxury-train.jpg", "width": 1000, "height": 1250, "scene": "train", "mood": "dusk", "seed": 128, "alt": "Railway tracks curving through the countryside at dusk", "brief": "Heritage train or rail line through Rajasthan countryside" },
-
-    "svc-tailor-made": { "src": "/images/services/tailor-made.jpg", "width": 1400, "height": 1000, "scene": "table", "mood": "warm", "seed": 131, "alt": "A travel map and notebook laid out for trip planning", "brief": "Planning table with map, notebook, chai" },
-    "svc-rajasthan": { "src": "/images/services/rajasthan-packages.jpg", "width": 1400, "height": 1000, "scene": "fort", "mood": "dusk", "seed": 132, "alt": "Hill fort silhouetted against a dusk sky", "brief": "Rajasthan fort at dusk" },
-    "svc-car": { "src": "/images/services/private-car.jpg", "width": 1400, "height": 1000, "scene": "road", "mood": "golden", "seed": 133, "alt": "An open highway across the Rajasthan plains in warm light", "brief": "Private car on a scenic highway (generic vehicle, no visible plates)" },
-    "svc-airport": { "src": "/images/services/airport-transfers.jpg", "width": 1400, "height": 1000, "scene": "road", "mood": "night", "seed": 134, "alt": "City lights along the road from the airport at night", "brief": "Arrival transfer, soft night city light" },
-    "svc-hotels": { "src": "/images/services/hotel-assistance.jpg", "width": 1400, "height": 1000, "scene": "courtyard", "mood": "day", "seed": 135, "alt": "Bright courtyard of a restored heritage haveli hotel", "brief": "Heritage haveli hotel courtyard" },
-    "svc-guides": { "src": "/images/services/tour-guides.jpg", "width": 1400, "height": 1000, "scene": "arches", "mood": "golden", "seed": 136, "alt": "Sunlit stone colonnade inside a historic fort", "brief": "Guided visit in a fort colonnade" },
-    "svc-family": { "src": "/images/services/family-group.jpg", "width": 1400, "height": 1000, "scene": "lake", "mood": "day", "seed": 137, "alt": "A calm lake with a palace on its far shore", "brief": "Family-friendly lakeside scene, no identifiable people unless released" },
-    "svc-luxury": { "src": "/images/services/luxury-heritage.jpg", "width": 1400, "height": 1000, "scene": "lanterns", "mood": "golden", "seed": 138, "alt": "Warm lantern light in a palace hotel", "brief": "Palace hotel interior" },
-    "svc-cultural": { "src": "/images/services/cultural-experiences.jpg", "width": 1400, "height": 1000, "scene": "market", "mood": "golden", "seed": 139, "alt": "A colourful bazaar in a Rajasthan town", "brief": "Bazaar scene" },
-    "svc-special": { "src": "/images/services/special-interest.jpg", "width": 1400, "height": 1000, "scene": "teahills", "mood": "golden", "seed": 140, "alt": "Terraced hills at sunrise", "brief": "Special-interest travel: tea, photography, textiles, birding" },
-
-    "about-hero": { "src": "/images/about/hero-khejri-tree.jpg", "width": 2400, "height": 1350, "scene": "tree", "mood": "golden", "seed": 151, "alt": "A lone khejri tree spreading its canopy over the desert at sunset", "brief": "Khejri (Prosopis cineraria) tree in the Rajasthan landscape at golden hour" },
-    "about-story": { "src": "/images/about/story-haveli.jpg", "width": 1200, "height": 1500, "scene": "courtyard", "mood": "rose", "seed": 152, "alt": "A restored haveli courtyard in Jaipur in soft afternoon light", "brief": "Jaipur haveli courtyard, portrait" },
-    "about-approach": { "src": "/images/about/approach-planning.jpg", "width": 1600, "height": 1100, "scene": "table", "mood": "golden", "seed": 153, "alt": "Cups of chai beside a hand-drawn travel route", "brief": "Trip planning with chai, natural light" },
-
-    "page-packages": { "src": "/images/pages/packages-hero.jpg", "width": 2400, "height": 1200, "scene": "caravan", "mood": "golden", "seed": 161, "alt": "Camels crossing golden dunes beneath a wide sky", "brief": "Wide desert journey image" },
-    "page-destinations": { "src": "/images/pages/destinations-hero.jpg", "width": 2400, "height": 1200, "scene": "hills", "mood": "dawn", "seed": 162, "alt": "Layered hills and fort walls in morning haze", "brief": "Aravalli landscape panorama" },
-    "page-experiences": { "src": "/images/pages/experiences-hero.jpg", "width": 2400, "height": 1200, "scene": "lanterns", "mood": "night", "seed": 163, "alt": "Lanterns glowing over a courtyard during an evening celebration", "brief": "Evening cultural performance or lantern-lit courtyard" },
-    "page-services": { "src": "/images/pages/services-hero.jpg", "width": 2400, "height": 1200, "scene": "road", "mood": "dusk", "seed": 164, "alt": "Road stretching to the horizon across the desert at dusk", "brief": "Road journey across Rajasthan" },
-
-    "og-default": { "src": "/images/og/og-default.jpg", "width": 1200, "height": 630, "scene": "fort", "mood": "golden", "seed": 171, "alt": "Khejri Journeys — curated journeys through Rajasthan and India", "brief": "Signature brand image for social sharing, 1200×630", "label": "Khejri Journeys" }
+    "home-hero": {
+      "src": "/images/home/hero-jaipur-fort.jpg",
+      "width": 2400,
+      "height": 1500,
+      "scene": "fort",
+      "mood": "golden",
+      "seed": 11,
+      "alt": "Hilltop fort above Jaipur glowing in the warm light of late afternoon",
+      "brief": "Amber (Amer) Fort or Nahargarh above Jaipur at golden hour, wide, no crowds, natural colour",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/taj-lake-palace-udaipur-rajasthan-india_53876-65501.jpg",
+        "stockId": 3540095,
+        "alt": "The Lake Palace floating on Lake Pichola, Udaipur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "home-intro": {
+      "src": "/images/home/intro-pink-city.jpg",
+      "width": 1200,
+      "height": 1500,
+      "scene": "facade",
+      "mood": "warm",
+      "seed": 12,
+      "alt": "Latticed sandstone windows on a heritage façade in Jaipur's old city",
+      "brief": "Close architectural detail of jharokha windows in Jaipur's walled city, soft morning light",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/white-marble-interior-design-city-palace-udaipur-rajasthan-india_53876-144957.jpg",
+        "stockId": 18993706,
+        "alt": "White marble interiors of the City Palace, Udaipur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "home-intro-detail": {
+      "src": "/images/home/intro-artisan-hands.jpg",
+      "width": 900,
+      "height": 1100,
+      "scene": "textile",
+      "mood": "warm",
+      "seed": 13,
+      "alt": "An artisan's hands pressing a carved wooden block onto cotton fabric",
+      "brief": "Hand block printing near Jaipur (Sanganer or Bagru), tight crop on hands and block, natural tones",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/closeuo-colorful-textile-fabric-shop_53876-31319.jpg",
+        "stockId": 2991900,
+        "alt": "Colourful hand-made textiles in a Jaipur fabric shop",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "banner-custom": {
+      "src": "/images/home/banner-desert-dunes.jpg",
+      "width": 2400,
+      "height": 1300,
+      "scene": "dunes",
+      "mood": "dusk",
+      "seed": 14,
+      "alt": "Soft sand dunes outside Jaisalmer at dusk with a lone camel on the ridge",
+      "brief": "Thar desert dunes near Jaisalmer at dusk, minimal composition, wide panorama",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/golden-hour-light-desert-sand-dunes-landscape_84443-85965.jpg",
+        "stockId": 427022682,
+        "alt": "Desert dunes in golden evening light",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "dest-jaipur": {
+      "src": "/images/destinations/jaipur.jpg",
+      "width": 1600,
+      "height": 2000,
+      "scene": "facade",
+      "mood": "rose",
+      "seed": 21,
+      "alt": "Honeycomb façade of pink sandstone windows in Jaipur",
+      "brief": "Hawa Mahal façade or a pink-city street, portrait framing",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/hawa-mahal-palace-jaipur-india_53876-31311.jpg",
+        "stockId": 2991892,
+        "alt": "Hawa Mahal, the Palace of Winds, in Jaipur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "dest-udaipur": {
+      "src": "/images/destinations/udaipur.jpg",
+      "width": 1600,
+      "height": 1100,
+      "scene": "lake",
+      "mood": "dusk",
+      "seed": 22,
+      "alt": "A white palace reflected in a still lake in Udaipur at dusk",
+      "brief": "Lake Pichola and the City Palace or Jag Mandir at dusk",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/beautiful-shot-udaipur-from-window-city-palace_181624-44764.jpg",
+        "stockId": 17244225,
+        "alt": "Udaipur seen through a window of the City Palace",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "dest-jodhpur": {
+      "src": "/images/destinations/jodhpur.jpg",
+      "width": 1600,
+      "height": 2000,
+      "scene": "bluecity",
+      "mood": "day",
+      "seed": 23,
+      "alt": "Blue-washed houses of Jodhpur's old city beneath the fort",
+      "brief": "Blue houses of Brahmpuri with Mehrangarh Fort above, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/mehrangarh-fort-jodhpur-rajasthan-india_1357-11.jpg",
+        "stockId": 1131233,
+        "alt": "Mehrangarh Fort above Jodhpur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "dest-jaisalmer": {
+      "src": "/images/destinations/jaisalmer.jpg",
+      "width": 1600,
+      "height": 1100,
+      "scene": "fort",
+      "mood": "golden",
+      "seed": 24,
+      "alt": "Golden sandstone walls of the fort in Jaisalmer rising from the desert",
+      "brief": "Jaisalmer Fort (Sonar Quila) in warm late light",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/jaisalmer-indian-state-rajasthan_53876-33558.jpg",
+        "stockId": 3075213,
+        "alt": "Golden sandstone architecture of Jaisalmer",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "dest-pushkar": {
+      "src": "/images/destinations/pushkar.jpg",
+      "width": 1600,
+      "height": 1100,
+      "scene": "ghats",
+      "mood": "dawn",
+      "seed": 25,
+      "alt": "Temple spires and bathing steps around the lake in Pushkar at sunrise",
+      "brief": "Pushkar Lake ghats at sunrise, calm and respectful framing",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/view-pushkar-lake-rajasthan-india_53876-65500.jpg",
+        "stockId": 3540094,
+        "alt": "Ghats and temples around Pushkar Lake",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "dest-agra": {
+      "src": "/images/destinations/agra.jpg",
+      "width": 1600,
+      "height": 2000,
+      "scene": "dome",
+      "mood": "dawn",
+      "seed": 26,
+      "alt": "White marble domed mausoleum in Agra seen across gardens at dawn",
+      "brief": "Taj Mahal at dawn from the gardens or from Mehtab Bagh, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/low-angle-shot-taj-mahal-mausoleum-india-blue-sky_181624-11794.jpg",
+        "stockId": 9990919,
+        "alt": "The Taj Mahal under a clear blue sky",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "dest-delhi": {
+      "src": "/images/destinations/delhi.jpg",
+      "width": 1600,
+      "height": 1100,
+      "scene": "arches",
+      "mood": "day",
+      "seed": 27,
+      "alt": "Red sandstone arches of a Mughal-era monument in Delhi",
+      "brief": "Humayun's Tomb arches or Qutub complex detail, quiet morning",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/beautiful-shot-isa-khan-s-tomb-delhi-india-cloudy-sky_181624-20750.jpg",
+        "stockId": 10990374,
+        "alt": "Isa Khan's Tomb in Delhi",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "dest-ranthambore": {
+      "src": "/images/destinations/ranthambore.jpg",
+      "width": 1600,
+      "height": 1100,
+      "scene": "forest",
+      "mood": "golden",
+      "seed": 28,
+      "alt": "Dry deciduous forest and a lake in Ranthambore in soft evening light",
+      "brief": "Ranthambore landscape or a tiger photographed ethically from a safari vehicle",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/tiger-nature-habitat-tiger-male-walking-head-composition-wildlife-scene-with-danger-animal-hot-summer-rajasthan-india-dry-trees-with-beautiful-indian-tiger-panthera-tigris_475641-1870.jpg",
+        "stockId": 25337727,
+        "alt": "A tiger walking through dry forest in Rajasthan",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "dest-varanasi": {
+      "src": "/images/destinations/varanasi.jpg",
+      "width": 1600,
+      "height": 2000,
+      "scene": "river",
+      "mood": "dawn",
+      "seed": 29,
+      "alt": "Wooden boats on the Ganges beside the ghats of Varanasi at first light",
+      "brief": "Varanasi ghats from the river at sunrise, boats in foreground, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/wooden-boat-sailing-river-ganges-varanasi-india_53876-65496.jpg",
+        "stockId": 3540090,
+        "alt": "A wooden boat on the Ganges at Varanasi",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "dest-kerala": {
+      "src": "/images/destinations/kerala.jpg",
+      "width": 1600,
+      "height": 1100,
+      "scene": "backwaters",
+      "mood": "day",
+      "seed": 30,
+      "alt": "A traditional houseboat gliding along palm-lined backwaters in Kerala",
+      "brief": "Kerala backwaters near Alleppey with a kettuvallam houseboat",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/moving-house-boat-river_1353-206.jpg",
+        "stockId": 1278039,
+        "alt": "A houseboat gliding along the Kerala backwaters",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-royal-rajasthan": {
+      "src": "/images/packages/royal-rajasthan/hero.jpg",
+      "width": 2400,
+      "height": 1350,
+      "scene": "lake",
+      "mood": "golden",
+      "seed": 31,
+      "alt": "Palace on a lake in Udaipur in golden evening light",
+      "brief": "Udaipur lake palace panorama, golden hour",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/view-udaipur-city-from-city-palace-rajasthan-india_53876-65511.jpg",
+        "stockId": 3540105,
+        "alt": "Udaipur's lakeside city seen from the City Palace",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-royal-rajasthan-1": {
+      "src": "/images/packages/royal-rajasthan/gallery-1.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "courtyard",
+      "mood": "warm",
+      "seed": 32,
+      "alt": "Carved arches around a palace courtyard in Jaipur",
+      "brief": "City Palace Jaipur courtyard detail",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/architectural-city-palace-udaipur-rajasthan-india_53876-65508.jpg",
+        "stockId": 3540102,
+        "alt": "Ornate architecture of the City Palace, Udaipur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-royal-rajasthan-2": {
+      "src": "/images/packages/royal-rajasthan/gallery-2.jpg",
+      "width": 1200,
+      "height": 1500,
+      "scene": "bluecity",
+      "mood": "golden",
+      "seed": 33,
+      "alt": "Jodhpur's blue lanes winding below the fort",
+      "brief": "Jodhpur blue lane, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/house-exterior-blue-city-jodhpur-india_53876-33554.jpg",
+        "stockId": 3075209,
+        "alt": "A blue-washed house in Jodhpur's old city",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-royal-rajasthan-3": {
+      "src": "/images/packages/royal-rajasthan/gallery-3.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "lanterns",
+      "mood": "dusk",
+      "seed": 34,
+      "alt": "Lanterns glowing in a heritage hotel courtyard at night",
+      "brief": "Heritage haveli courtyard lit at dusk",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/interior-zenana-mahal-city-palace-udaipur-rajasthan_53876-65513.jpg",
+        "stockId": 3540107,
+        "alt": "Inside the Zenana Mahal, City Palace, Udaipur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-golden-triangle": {
+      "src": "/images/packages/golden-triangle/hero.jpg",
+      "width": 2400,
+      "height": 1350,
+      "scene": "dome",
+      "mood": "golden",
+      "seed": 41,
+      "alt": "Marble mausoleum in Agra reflected in a long garden pool",
+      "brief": "Taj Mahal reflection pool, late light",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/view-taj-mahal-with-tourist-silhouettes_53876-138065.jpg",
+        "stockId": 18415616,
+        "alt": "The Taj Mahal framed at first light",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-golden-triangle-1": {
+      "src": "/images/packages/golden-triangle/gallery-1.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "arches",
+      "mood": "warm",
+      "seed": 42,
+      "alt": "Sandstone arcades of a Mughal monument in Delhi",
+      "brief": "Humayun's Tomb or Red Fort arcade",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/beautiful-shot-lodhi-garden-delhi-india-cloudy-sky_181624-26937.jpg",
+        "stockId": 12045458,
+        "alt": "Mughal tomb in Lodhi Garden, Delhi",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-golden-triangle-2": {
+      "src": "/images/packages/golden-triangle/gallery-2.jpg",
+      "width": 1200,
+      "height": 1500,
+      "scene": "facade",
+      "mood": "golden",
+      "seed": 43,
+      "alt": "Pink sandstone windows of Jaipur's old city",
+      "brief": "Jaipur bazaar façade, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/india-gate-mornings_181624-17306.jpg",
+        "stockId": 10582684,
+        "alt": "India Gate in the early morning, Delhi",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-golden-triangle-3": {
+      "src": "/images/packages/golden-triangle/gallery-3.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "market",
+      "mood": "day",
+      "seed": 44,
+      "alt": "Colourful fabric awnings over a bazaar lane in Old Delhi",
+      "brief": "Old Delhi or Jaipur bazaar, colour without chaos",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/high-angle-indian-food-spices_23-2148747648.jpg",
+        "stockId": 11082112,
+        "alt": "Indian dishes and spices laid out on a table",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-desert-trails": {
+      "src": "/images/packages/desert-trails/hero.jpg",
+      "width": 2400,
+      "height": 1350,
+      "scene": "caravan",
+      "mood": "dusk",
+      "seed": 51,
+      "alt": "A line of camels crossing desert dunes at sunset",
+      "brief": "Camel caravan silhouette, Thar desert at sunset",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/camel-thar-desert-rajasthan-india_53876-41720.jpg",
+        "stockId": 3218196,
+        "alt": "A camel in the Thar desert, Rajasthan",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-desert-trails-1": {
+      "src": "/images/packages/desert-trails/gallery-1.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "fort",
+      "mood": "dawn",
+      "seed": 52,
+      "alt": "Desert fort walls catching the first light of morning",
+      "brief": "Jaisalmer Fort at sunrise",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/mehrangarh-fort_1357-12.jpg",
+        "stockId": 1131234,
+        "alt": "The walls of Mehrangarh Fort, Jodhpur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-desert-trails-2": {
+      "src": "/images/packages/desert-trails/gallery-2.jpg",
+      "width": 1200,
+      "height": 1500,
+      "scene": "lanterns",
+      "mood": "night",
+      "seed": 53,
+      "alt": "Lanterns lit at a desert camp under a starry sky",
+      "brief": "Luxury desert camp at night",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/indian-men-resting-by-bonfire-with-their-camel_53876-47057.jpg",
+        "stockId": 3276314,
+        "alt": "Camel herders resting by a fire in the desert",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-desert-trails-3": {
+      "src": "/images/packages/desert-trails/gallery-3.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "bluecity",
+      "mood": "dusk",
+      "seed": 54,
+      "alt": "Jodhpur's blue rooftops at dusk",
+      "brief": "Jodhpur rooftops at dusk",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/travel-sand-indian-rajasthan-adventure_1253-363.jpg",
+        "stockId": 1040121,
+        "alt": "Travelling across the sands of Rajasthan",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-grand-rajasthan": {
+      "src": "/images/packages/grand-rajasthan/hero.jpg",
+      "width": 2400,
+      "height": 1350,
+      "scene": "hills",
+      "mood": "golden",
+      "seed": 61,
+      "alt": "Fortified walls tracing the ridges of the Aravalli hills",
+      "brief": "Kumbhalgarh or Amer walls along the Aravalli ridge, wide",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/pushkar-lake-sacred-lake-rajasthan-india_53876-33553.jpg",
+        "stockId": 3075208,
+        "alt": "The sacred lake at Pushkar",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-grand-rajasthan-1": {
+      "src": "/images/packages/grand-rajasthan/gallery-1.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "ghats",
+      "mood": "dusk",
+      "seed": 62,
+      "alt": "Lakeside steps and temples at dusk",
+      "brief": "Pushkar ghats at dusk",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/buildings-pushkar-town-rajasthan-india_53876-65499.jpg",
+        "stockId": 3540093,
+        "alt": "Whitewashed buildings of Pushkar town",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-grand-rajasthan-2": {
+      "src": "/images/packages/grand-rajasthan/gallery-2.jpg",
+      "width": 1200,
+      "height": 1500,
+      "scene": "courtyard",
+      "mood": "golden",
+      "seed": 63,
+      "alt": "Carved stone balconies in a haveli in Jaisalmer",
+      "brief": "Patwon ki Haveli detail, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/retro-motorbike-blue-city-jodhpur-india_53876-41719.jpg",
+        "stockId": 3218195,
+        "alt": "A blue lane in Jodhpur's old city",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-grand-rajasthan-3": {
+      "src": "/images/packages/grand-rajasthan/gallery-3.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "dunes",
+      "mood": "golden",
+      "seed": 64,
+      "alt": "Wind-shaped dunes near Jaisalmer",
+      "brief": "Dune textures, late afternoon",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/badi-mahal-garden-palace-city-palace-udaipur-rajasthan-india_53876-65510.jpg",
+        "stockId": 3540104,
+        "alt": "The Badi Mahal garden palace, Udaipur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-wildlife-heritage": {
+      "src": "/images/packages/wildlife-heritage/hero.jpg",
+      "width": 2400,
+      "height": 1350,
+      "scene": "forest",
+      "mood": "dawn",
+      "seed": 71,
+      "alt": "Morning mist over forest and lake in Ranthambore",
+      "brief": "Ranthambore lake and ruins in morning mist",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/amazing-tiger-nature-habitat-tiger-pose-golden-light-time_475641-1501.jpg",
+        "stockId": 20235458,
+        "alt": "A tiger in golden evening light",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-wildlife-heritage-1": {
+      "src": "/images/packages/wildlife-heritage/gallery-1.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "fort",
+      "mood": "warm",
+      "seed": 72,
+      "alt": "Ancient fort ruins rising above the forest canopy",
+      "brief": "Ranthambore Fort above the park",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/amazing-bengal-tiger-nature_475641-1227.jpg",
+        "stockId": 18520038,
+        "alt": "A Bengal tiger in its natural habitat",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-wildlife-heritage-2": {
+      "src": "/images/packages/wildlife-heritage/gallery-2.jpg",
+      "width": 1200,
+      "height": 1500,
+      "scene": "forest",
+      "mood": "golden",
+      "seed": 73,
+      "alt": "Sunlight through dry deciduous trees in a tiger reserve",
+      "brief": "Forest track in Ranthambore, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/aerial-shot-agra-city-with-taj-mahal_181624-45486.jpg",
+        "stockId": 17245806,
+        "alt": "Agra with the Taj Mahal on the horizon",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-wildlife-heritage-3": {
+      "src": "/images/packages/wildlife-heritage/gallery-3.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "dome",
+      "mood": "day",
+      "seed": 74,
+      "alt": "White marble dome and minarets in Agra",
+      "brief": "Taj Mahal from the side, clear morning",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/king-kingdom-palace-india-mahal_1376-69.jpg",
+        "stockId": 1182121,
+        "alt": "A historic Rajput palace",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-luxury-retreat": {
+      "src": "/images/packages/luxury-retreat/hero.jpg",
+      "width": 2400,
+      "height": 1350,
+      "scene": "courtyard",
+      "mood": "dusk",
+      "seed": 81,
+      "alt": "Candle-lit palace courtyard prepared for a private dinner",
+      "brief": "Heritage palace hotel courtyard at dusk, understated luxury",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/udaipur-city-view-from-hotel-balcony-rajasthan-india_53876-65505.jpg",
+        "stockId": 3540099,
+        "alt": "Udaipur's lakes seen from a heritage hotel balcony",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-luxury-retreat-1": {
+      "src": "/images/packages/luxury-retreat/gallery-1.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "lake",
+      "mood": "dawn",
+      "seed": 82,
+      "alt": "Morning on a palace terrace overlooking a lake",
+      "brief": "Udaipur lakeside terrace, morning",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/interior-design-city-palace-udaipur-rajasthan-india_53876-65515.jpg",
+        "stockId": 3540109,
+        "alt": "Palace interiors at the City Palace, Udaipur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-luxury-retreat-2": {
+      "src": "/images/packages/luxury-retreat/gallery-2.jpg",
+      "width": 1200,
+      "height": 1500,
+      "scene": "food",
+      "mood": "warm",
+      "seed": 83,
+      "alt": "A traditional Rajasthani thali served on brass plates",
+      "brief": "Rajasthani thali, top-down, natural light",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/indian-food-assortment-top-view_23-2148747632.jpg",
+        "stockId": 11082130,
+        "alt": "An assortment of Indian dishes",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-luxury-retreat-3": {
+      "src": "/images/packages/luxury-retreat/gallery-3.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "hills",
+      "mood": "dusk",
+      "seed": 84,
+      "alt": "Fort on a hilltop above Jodhpur at dusk",
+      "brief": "Mehrangarh at dusk from a rooftop",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/lake-jodhpur-rajasthan-india_53876-165304.jpg",
+        "stockId": 26677785,
+        "alt": "A lake in Jodhpur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-spiritual-india": {
+      "src": "/images/packages/spiritual-india/hero.jpg",
+      "width": 2400,
+      "height": 1350,
+      "scene": "river",
+      "mood": "dusk",
+      "seed": 91,
+      "alt": "Oil lamps floating on the Ganges at dusk in Varanasi",
+      "brief": "Varanasi evening on the river, lamps and boats, respectful distance",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/wooden-boat-sailing-river-ganges-varanasi-india_53876-65495.jpg",
+        "stockId": 3540089,
+        "alt": "Boats on the Ganges at Varanasi",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-spiritual-india-1": {
+      "src": "/images/packages/spiritual-india/gallery-1.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "ghats",
+      "mood": "golden",
+      "seed": 92,
+      "alt": "Stone steps leading down to the river in Varanasi",
+      "brief": "Varanasi ghat steps, warm light",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/photographer-sitting-boat-river-ganges_53876-65343.jpg",
+        "stockId": 3539777,
+        "alt": "Watching the ghats from a boat on the Ganges",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-spiritual-india-2": {
+      "src": "/images/packages/spiritual-india/gallery-2.jpg",
+      "width": 1200,
+      "height": 1500,
+      "scene": "lanterns",
+      "mood": "warm",
+      "seed": 93,
+      "alt": "Brass lamps glowing during an evening prayer",
+      "brief": "Aarti lamps close-up, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/blue-building-city-varanasi-india_53876-65497.jpg",
+        "stockId": 3540091,
+        "alt": "A blue building in old Varanasi",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-spiritual-india-3": {
+      "src": "/images/packages/spiritual-india/gallery-3.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "arches",
+      "mood": "golden",
+      "seed": 94,
+      "alt": "Sunlit arches of a historic monument in Delhi",
+      "brief": "Delhi monument arches",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/ancient-building-india_1150-12932.jpg",
+        "stockId": 5017874,
+        "alt": "An ancient monument in north India",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-southern-india": {
+      "src": "/images/packages/southern-india/hero.jpg",
+      "width": 2400,
+      "height": 1350,
+      "scene": "teahills",
+      "mood": "day",
+      "seed": 101,
+      "alt": "Rolling tea plantations on the hills around Munnar",
+      "brief": "Munnar tea estates, soft morning light",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/tea-pickers-working-kerela-india_53876-42847.jpg",
+        "stockId": 3224005,
+        "alt": "Tea pickers working on the hills of Kerala",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-southern-india-1": {
+      "src": "/images/packages/southern-india/gallery-1.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "backwaters",
+      "mood": "golden",
+      "seed": 102,
+      "alt": "Houseboat on the backwaters near Alleppey at sunset",
+      "brief": "Alleppey backwaters at sunset",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/house-boat_1353-176.jpg",
+        "stockId": 1278009,
+        "alt": "A traditional houseboat in Kerala",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-southern-india-2": {
+      "src": "/images/packages/southern-india/gallery-2.jpg",
+      "width": 1200,
+      "height": 1500,
+      "scene": "forest",
+      "mood": "day",
+      "seed": 103,
+      "alt": "Lush green forest in the Western Ghats near Thekkady",
+      "brief": "Periyar forest, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/india-fog-tea-cool-tea-leaves_1376-20.jpg",
+        "stockId": 1144899,
+        "alt": "Misty tea gardens in the hills",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "pkg-southern-india-3": {
+      "src": "/images/packages/southern-india/gallery-3.jpg",
+      "width": 1600,
+      "height": 1067,
+      "scene": "food",
+      "mood": "day",
+      "seed": 104,
+      "alt": "A Kerala meal served on a banana leaf",
+      "brief": "Kerala sadya on banana leaf",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/nutritious-indian-dosa-assortment_23-2149086071.jpg",
+        "stockId": 17876255,
+        "alt": "South Indian dosas served with chutneys",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "home-exp-heritage": {
+      "src": "/images/home/experiences/heritage-palace.jpg",
+      "width": 1000,
+      "height": 1250,
+      "scene": "facade",
+      "mood": "golden",
+      "seed": 121,
+      "alt": "Carved palace windows in warm sandstone",
+      "brief": "Palace detail, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/interior-zenana-mahal-city-palace-udaipur-rajasthan_53876-146803.jpg",
+        "stockId": 19100614,
+        "alt": "Painted palace interiors in Udaipur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "home-exp-desert": {
+      "src": "/images/home/experiences/desert-safari.jpg",
+      "width": 1000,
+      "height": 1250,
+      "scene": "dunes",
+      "mood": "golden",
+      "seed": 122,
+      "alt": "Footprints across a desert dune in late light",
+      "brief": "Dune with footprints, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/vertical-closeup-shot-camel-sitting-sand-desert_181624-40945.jpg",
+        "stockId": 16224893,
+        "alt": "A camel resting on desert sand",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "home-exp-wildlife": {
+      "src": "/images/home/experiences/wildlife.jpg",
+      "width": 1000,
+      "height": 1250,
+      "scene": "forest",
+      "mood": "warm",
+      "seed": 123,
+      "alt": "Sunlit forest in a Rajasthan national park",
+      "brief": "Ranthambore forest, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/tiger-nature-habitat-tiger-male-walking-head-composition-wildlife-scene-with-danger-animal-hot-summer-rajasthan-india-dry-trees-with-beautiful-indian-tiger-panthera-tigris_475641-1971.jpg",
+        "stockId": 25338468,
+        "alt": "A tiger walking towards the camera in Rajasthan",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "home-exp-culinary": {
+      "src": "/images/home/experiences/culinary.jpg",
+      "width": 1000,
+      "height": 1250,
+      "scene": "food",
+      "mood": "dusk",
+      "seed": 124,
+      "alt": "Spices and small bowls arranged on a wooden table",
+      "brief": "Spices and dishes, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/top-view-indian-spices-food_23-2148747665.jpg",
+        "stockId": 11082162,
+        "alt": "Indian spices and dishes from above",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "about-hero": {
+      "src": "/images/about/hero-khejri-tree.jpg",
+      "width": 2400,
+      "height": 1350,
+      "scene": "tree",
+      "mood": "golden",
+      "seed": 151,
+      "alt": "A lone khejri tree spreading its canopy over the desert at sunset",
+      "brief": "Khejri (Prosopis cineraria) tree in the Rajasthan landscape at golden hour",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/traveler-enjoying-view-taj-lake-udaipur-india_53876-65357.jpg",
+        "stockId": 3539791,
+        "alt": "A traveller looking out over the lake in Udaipur",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "about-story": {
+      "src": "/images/about/story-haveli.jpg",
+      "width": 1200,
+      "height": 1500,
+      "scene": "courtyard",
+      "mood": "rose",
+      "seed": 152,
+      "alt": "A restored haveli courtyard in Jaipur in soft afternoon light",
+      "brief": "Jaipur haveli courtyard, portrait",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/woman-choosing-colorful-sari-market_53876-48915.jpg",
+        "stockId": 3297342,
+        "alt": "Choosing colourful saris in a local market",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "about-approach": {
+      "src": "/images/about/approach-planning.jpg",
+      "width": 1600,
+      "height": 1100,
+      "scene": "table",
+      "mood": "golden",
+      "seed": 153,
+      "alt": "Cups of chai beside a hand-drawn travel route",
+      "brief": "Trip planning with chai, natural light",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/colorful-fabrics_53876-31630.jpg",
+        "stockId": 3001152,
+        "alt": "Stacks of colourful Indian fabrics",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "page-packages": {
+      "src": "/images/pages/packages-hero.jpg",
+      "width": 2400,
+      "height": 1200,
+      "scene": "caravan",
+      "mood": "golden",
+      "seed": 161,
+      "alt": "Camels crossing golden dunes beneath a wide sky",
+      "brief": "Wide desert journey image",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/group-people-camels-desert_181624-59627.jpg",
+        "stockId": 29174607,
+        "alt": "Travellers riding camels across the desert",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "page-destinations": {
+      "src": "/images/pages/destinations-hero.jpg",
+      "width": 2400,
+      "height": 1200,
+      "scene": "hills",
+      "mood": "dawn",
+      "seed": 162,
+      "alt": "Layered hills and fort walls in morning haze",
+      "brief": "Aravalli landscape panorama",
+      "dummy": {
+        "url": "https://img.magnific.com/free-photo/udaipur-city-view-from-hotel-balcony-rajasthan-india_53876-65506.jpg",
+        "stockId": 3540100,
+        "alt": "Udaipur's rooftops and lakes from a hotel balcony",
+        "source": "Freepik (free licence) — hotlinked preview, for layout only"
+      }
+    },
+    "og-default": {
+      "src": "/images/og/og-default.jpg",
+      "width": 1200,
+      "height": 630,
+      "scene": "fort",
+      "mood": "golden",
+      "seed": 171,
+      "alt": "Khejri Journeys — curated journeys through Rajasthan and India",
+      "brief": "Signature brand image for social sharing, 1200×630",
+      "label": "Khejri Journeys"
+    }
   }
 }

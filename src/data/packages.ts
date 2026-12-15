@@ -238,7 +238,6 @@ export const packages: TravelPackage[] = [
     faqs: commonFaqs,
     heroImage: img("pkg-grand-rajasthan"),
     gallery: [img("pkg-grand-rajasthan-1"), img("pkg-grand-rajasthan-2"), img("pkg-grand-rajasthan-3")],
-    featured: true,
     isSample: true,
   },
   {
@@ -319,7 +318,6 @@ export const packages: TravelPackage[] = [
     faqs: commonFaqs,
     heroImage: img("pkg-luxury-retreat"),
     gallery: [img("pkg-luxury-retreat-1"), img("pkg-luxury-retreat-2"), img("pkg-luxury-retreat-3")],
-    featured: true,
     isSample: true,
   },
   {
@@ -402,7 +400,7 @@ export function getPackage(slug: string): TravelPackage | undefined {
   return packages.find((p) => p.slug === slug);
 }
 
-export function getFeaturedPackages(limit = 6): TravelPackage[] {
+export function getFeaturedPackages(limit = 4): TravelPackage[] {
   return packages.filter((p) => p.featured).slice(0, limit);
 }
 

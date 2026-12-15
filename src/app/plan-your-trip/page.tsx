@@ -33,18 +33,22 @@ export default function PlanYourTripPage() {
       <PageIntro
         crumbs={[{ name: "Plan Your Trip", href: "/plan-your-trip" }]}
         eyebrow="Plan your trip"
-        title="Your Journey. Your Story."
+        title={
+          <>
+            Your journey. <span className="italic">Your story.</span>
+          </>
+        }
         intro="Four short steps. We'll reply with a suggested itinerary and personalised quotation — no account, no payment, no obligation."
       />
       <section className="pb-24 lg:pb-32" aria-label="Trip planner">
         <div className="container-site grid gap-12 lg:grid-cols-12">
-          <div className="rounded-card border border-line bg-white p-6 sm:p-10 lg:col-span-8">
+          <div className="border border-line bg-white p-7 sm:p-12 lg:col-span-8">
             <Suspense fallback={<PlannerFallback />}>
               <TripPlanner destinationOptions={destinationOptions} />
             </Suspense>
           </div>
           <aside className="lg:col-span-4" aria-labelledby="next-heading">
-            <div className="rounded-card bg-sage/60 p-7 lg:sticky lg:top-28">
+            <div className="bg-sage/60 p-8 lg:sticky lg:top-32">
               <h2 id="next-heading" className="font-display text-3xl text-forest">
                 What happens next
               </h2>

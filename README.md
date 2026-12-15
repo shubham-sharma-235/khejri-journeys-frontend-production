@@ -4,6 +4,23 @@ A premium, photography-led travel agency website for **Khejri Journeys** (Jaipur
 
 The goal of the site is to turn international visitors into **qualified enquiries** via WhatsApp and the enquiry forms. There is no cart, payment, login or booking engine.
 
+## Current scope
+
+| Page | Route | Status |
+| --- | --- | --- |
+| Home | `/` | Live |
+| Journeys (listing with filters) | `/packages` | Live |
+| Journey detail (8 sample journeys) | `/packages/[slug]` | Live |
+| Our Story | `/about` | Live |
+| Contact | `/contact` | Live |
+| Plan Your Trip | `/plan-your-trip` | Live |
+| Privacy, Terms, Cancellations, Cookies | `/privacy-policy` etc. | Live (templates) |
+| Destinations | `/destinations`, `/destinations/[slug]` | **Hidden**: pages exist but are not linked anywhere, are excluded from the sitemap and are `noindex` |
+
+The Experiences, Services and FAQ pages were removed to keep the site focused. Four key FAQs now live on the Contact page.
+
+**To bring the destination pages back**, add links in `src/config/site.ts` (`mainNav` / `footerNav`), point the homepage "Places" cards at `/destinations/<slug>` instead of `/packages?destination=<slug>`, add them back to `src/app/sitemap.ts`, and remove `noIndex: true` from both destination page files.
+
 > **Before launch, read [`BUSINESS-INFO.md`](./BUSINESS-INFO.md).** It lists every piece of business information that still has to be supplied or confirmed, including photography, contact details, legal terms and services.
 
 ---
@@ -62,8 +79,8 @@ src/
   app/                      Routes (App Router)
     page.tsx                Home
     packages/               /packages and /packages/[slug]
-    destinations/           /destinations and /destinations/[slug]
-    experiences/ services/ about/ contact/ plan-your-trip/ faq/
+    destinations/           /destinations and /destinations/[slug] (hidden, noindex)
+    about/ contact/ plan-your-trip/
     privacy-policy/ terms-and-conditions/ cancellation-policy/ cookie-policy/
     api/enquiry/route.ts    Enquiry endpoint (validation, spam checks, rate limit, delivery)
     not-found.tsx           Custom 404
@@ -71,18 +88,18 @@ src/
   components/
     layout/                 Header, MobileNav, Footer
     sections/               HeroBanner, CTABanner, FaqSection, PageIntro, TestimonialsSection
-    cards/                  PackageCard, DestinationCard, ExperienceCard, ServiceCard
+    cards/                  PackageCard, DestinationCard, ExperienceCard
     packages/               PackageFilters, ImageGallery, ItineraryAccordion, StickyEnquiryBar
     forms/                  PackageEnquiryForm, ContactForm, TripPlanner (multi-step), fields
     whatsapp/               WhatsAppButton, FloatingWhatsApp, page context
     analytics/              ConsentProvider, ConsentBanner, AnalyticsScripts, TrackView
-    ui/                     Button, SectionHeading, Accordion, Breadcrumbs, States (loading/empty), DevNote
+    ui/                     Button, SectionHeading, Photo, Rail, Accordion, Breadcrumbs, States (loading/empty), DevNote
   config/
     site.ts                 Name, URL, navigation, SEO keywords
     contact.ts              Contact + social details (from environment variables)
     legal.ts                Legal-page approval status
   data/                     ALL editable content
-    packages.ts destinations.ts experiences.ts services.ts faqs.ts testimonials.ts
+    packages.ts destinations.ts experiences.ts faqs.ts testimonials.ts
     image-manifest.json     Every image slot: path, size, alt text, photo brief
     images.ts countries.ts
   lib/
@@ -103,7 +120,7 @@ All content lives in `src/data/`. UI components never hold copy.
 
 - **Packages**: edit `src/data/packages.ts`. Each package has its itinerary, inclusions, exclusions, FAQs, images and categories. Adding an object creates a new page at `/packages/<slug>` automatically, and it appears in filters, the sitemap and structured data. No prices are shown anywhere, by design.
 - **Destinations**: `src/data/destinations.ts` (adding one creates `/destinations/<slug>`).
-- **Experiences / services / FAQs**: their respective files.
+- **Homepage experience tiles / FAQs**: `experiences.ts` and `faqs.ts`.
 - **Navigation**: `src/config/site.ts`.
 - **Colours and typography**: the `@theme` block in `src/app/globals.css`.
 
@@ -111,7 +128,9 @@ All content lives in `src/data/`. UI components never hold copy.
 
 Every image is registered in `src/data/image-manifest.json` with its path, intrinsic size, alt text and a **photo brief** describing the shot to source.
 
-The files in `public/images/` are currently **generated development placeholders**: stylised illustrations in the brand palette, each labelled "PLACEHOLDER" in the corner. To replace one:
+**Dummy photos (current default).** Each slot also has a `dummy` entry: a free Freepik stock photo matched to the slot's subject. These are shown when `NEXT_PUBLIC_DUMMY_IMAGES` is not `false`, and load straight from Freepik's CDN (`img.magnific.com`) in the visitor's browser. They are hotlinked previews **for judging the look only**. Before launch, download and license the ones you want to keep (the Freepik Premium plan covers this), save them into `public/images/…`, and remove the `dummy` entries. Social-share images never use dummy photos. Dummy images need an internet connection; if they don't load, set `NEXT_PUBLIC_DUMMY_IMAGES=false`.
+
+**Local placeholders.** The files in `public/images/` are generated illustrations in the brand palette, each labelled "PLACEHOLDER" in the corner. To replace one with a real photo:
 
 1. Source a properly licensed photograph that matches the brief (same subject, similar aspect ratio, at least the listed width).
 2. Save it as a JPEG at the same path, overwriting the placeholder.
@@ -170,7 +189,9 @@ All copy is centralised in `src/data` and `src/config`, and routes have no hard-
 - `prefers-reduced-motion` is respected by Framer Motion and all CSS animations.
 - Fonts are self-hosted with `next/font/local` (no third-party request, swap display). Only the Framer Motion `domAnimation` feature set is loaded.
 
-### Measured results (local production build, Lighthouse 13, simulated throttling)
+### Measured results (previous version, local production build, Lighthouse 13, simulated throttling)
+
+These were measured before the redesign and the switch to hosted dummy photos. I couldn't re-measure the dummy-photo version, because the test machine can't reach the stock CDN. Re-test with PageSpeed Insights once real photos are in place.
 
 | Page | Mobile perf. | Desktop perf. | Accessibility | Best practices | SEO | CLS |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -185,7 +206,7 @@ These were measured on `localhost` with placeholder images. Real photography and
 ## Testing performed
 
 - `npm run lint`, `npm run typecheck` and `npm run build` all pass with no warnings.
-- Link crawl of every internal link: 65 pages, 0 broken.
-- Screenshots at 390 px, 834 px and 1440 px across 13 pages: no horizontal overflow and no console errors.
+- Link crawl of every internal link: 34 reachable pages, 0 broken, no links to the hidden destination pages.
+- Screenshots at 390 px, 834 px and 1440 px across 7 key pages (with local placeholders): no horizontal overflow and no console errors.
 - End-to-end browser tests with Playwright: multi-step planner (validation, date order, international phone format, prefill, review, delivered confirmation), package enquiry, URL-driven filters, empty state, and mobile navigation.
 - API tests: valid enquiry delivered to a mock CRM webhook (with bearer secret), invalid fields (422), honeypot and too-fast submissions (400), rate limit (429), wrong content type (415), production with no channel configured (503), and development mode (logged, not delivered).

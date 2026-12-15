@@ -65,8 +65,8 @@ export function MobileNav({ transparent, pathname }: { transparent: boolean; pat
         aria-expanded={open}
         aria-controls="mobile-menu"
         className={cn(
-          "inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors",
-          transparent ? "border-ivory/50" : "border-charcoal/15 text-forest",
+          "inline-flex h-11 w-11 items-center justify-center transition-opacity hover:opacity-70",
+          !transparent && "text-forest",
         )}
       >
         <Menu className="h-5 w-5" aria-hidden="true" />
@@ -87,7 +87,7 @@ export function MobileNav({ transparent, pathname }: { transparent: boolean; pat
             transition={{ duration: 0.3 }}
             className="fixed inset-0 z-[60] flex flex-col bg-ivory text-charcoal"
           >
-            <div className="container-site flex h-[4.75rem] items-center justify-between">
+            <div className="container-site flex h-[4.5rem] items-center justify-between border-b border-line">
               <Logo onClick={() => setOpen(false)} />
               <button
                 type="button"
@@ -95,7 +95,7 @@ export function MobileNav({ transparent, pathname }: { transparent: boolean; pat
                   setOpen(false);
                   toggleRef.current?.focus();
                 }}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/15 text-forest"
+                className="inline-flex h-11 w-11 items-center justify-center text-forest"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
                 <span className="sr-only">Close menu</span>
@@ -109,11 +109,11 @@ export function MobileNav({ transparent, pathname }: { transparent: boolean; pat
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
             >
-              <ul className="divide-y divide-line border-y border-line">
+              <ul className="divide-y divide-line border-b border-line">
                 {mainNav.map((item) => (
                   <li key={item.href}>
                     <div className="flex items-center justify-between">
-                      <Link href={item.href} onClick={() => setOpen(false)} className="flex-1 py-4 font-display text-[1.75rem] text-forest">
+                      <Link href={item.href} onClick={() => setOpen(false)} className="flex-1 py-5 font-display text-[2.25rem] leading-none text-forest">
                         {item.label}
                       </Link>
                       {item.children && (
@@ -121,8 +121,8 @@ export function MobileNav({ transparent, pathname }: { transparent: boolean; pat
                           type="button"
                           onClick={() => setExpanded((e) => (e === item.href ? null : item.href))}
                           aria-expanded={expanded === item.href}
-                          aria-controls={`sub-${item.label}`}
-                          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-olive"
+                          aria-controls={`sub-${item.href.replace(/\W/g, "")}`}
+                          className="inline-flex h-11 w-11 items-center justify-center text-olive"
                         >
                           <ChevronDown className={cn("h-5 w-5 transition-transform duration-300", expanded === item.href && "rotate-180")} aria-hidden="true" />
                           <span className="sr-only">{expanded === item.href ? "Hide" : "Show"} {item.label} links</span>
@@ -131,7 +131,7 @@ export function MobileNav({ transparent, pathname }: { transparent: boolean; pat
                     </div>
                     {item.children && (
                       <div
-                        id={`sub-${item.label}`}
+                        id={`sub-${item.href.replace(/\W/g, "")}`}
                         className={cn(
                           "grid transition-[grid-template-rows] duration-300 ease-(--ease-premium) motion-reduce:transition-none",
                           expanded === item.href ? "grid-rows-[1fr]" : "grid-rows-[0fr]",

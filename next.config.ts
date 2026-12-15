@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
     imageSizes: [96, 160, 256, 384],
     // Add remote hosts here if you later serve photography from a CMS or DAM,
     // e.g. { protocol: "https", hostname: "cdn.sanity.io" }
-    remotePatterns: [],
+    remotePatterns: [{ protocol: "https", hostname: "img.magnific.com" }],
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

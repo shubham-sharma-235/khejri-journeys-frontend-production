@@ -1,16 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarDays, Check, Clock, MapPin, Minus, Users } from "lucide-react";
 import { HeroBanner } from "@/components/sections/HeroBanner";
-import { FaqSection } from "@/components/sections/FaqSection";
 import { PackageCard } from "@/components/cards/PackageCard";
 import { ImageGallery } from "@/components/packages/ImageGallery";
 import { ItineraryAccordion } from "@/components/packages/ItineraryAccordion";
 import { StickyEnquiryBar } from "@/components/packages/StickyEnquiryBar";
-import { QuoteLink } from "@/components/packages/QuoteLink";
 import { PackageEnquiryForm } from "@/components/forms/PackageEnquiryForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Arrow } from "@/components/ui/Button";
 import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
 import { SetWhatsAppContext } from "@/components/whatsapp/WhatsAppContext";
 import { TrackPackageView } from "@/components/analytics/TrackView";
@@ -30,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/packages/[slug]">
     title: `${pkg.name} — ${durationLabel(pkg)} Private Tour`,
     description: `${pkg.summary} ${pkg.route.join(", ")}. Customisable private itinerary — request a personalised quote.`,
     path: `/packages/${pkg.slug}`,
-    image: pkg.heroImage,
+    image: pkg.heroImage.remote ? undefined : pkg.heroImage,
   });
 }
 
@@ -43,10 +40,10 @@ export default async function PackageDetailPage({ params }: PageProps<"/packages
   const context = { kind: "package" as const, name: pkg.name, slug: pkg.slug };
 
   const facts = [
-    { icon: Clock, label: "Duration", value: durationLabel(pkg) },
-    { icon: MapPin, label: "Destinations", value: pkg.route.join(" · ") },
-    { icon: Users, label: "Style", value: "Private journey" },
-    { icon: CalendarDays, label: "Itinerary", value: "Customisable" },
+    { label: "Duration", value: durationLabel(pkg) },
+    { label: "Route", value: pkg.route.join(" · ") },
+    { label: "Style", value: "Private, with car and driver" },
+    { label: "Pricing", value: "On request" },
   ];
 
   return (
@@ -62,7 +59,7 @@ export default async function PackageDetailPage({ params }: PageProps<"/packages
           <Breadcrumbs
             tone="light"
             items={[
-              { name: "Packages", href: "/packages" },
+              { name: "Journeys", href: "/packages" },
               { name: pkg.name, href: `/packages/${pkg.slug}` },
             ]}
           />
@@ -71,156 +68,117 @@ export default async function PackageDetailPage({ params }: PageProps<"/packages
         title={pkg.name}
         intro={pkg.tagline}
         footer={
-          <dl className="mt-12 grid max-w-4xl grid-cols-2 gap-6 border-t border-ivory/25 pt-6 sm:grid-cols-4">
+          <dl className="mt-14 grid max-w-5xl grid-cols-2 gap-x-8 gap-y-6 border-t border-ivory/20 pt-7 md:grid-cols-4">
             {facts.map((f) => (
               <div key={f.label}>
-                <dt className="flex items-center gap-1.5 text-[0.75rem] font-semibold tracking-[0.04em] text-sage">
-                  <f.icon className="h-3.5 w-3.5" aria-hidden="true" /> {f.label}
-                </dt>
-                <dd className="mt-1 text-[0.9375rem] text-ivory">{f.value}</dd>
+                <dt className="meta text-sand">{f.label}</dt>
+                <dd className="mt-2 text-[0.9375rem] text-ivory">{f.value}</dd>
               </div>
             ))}
           </dl>
         }
       />
 
-      <div className="container-site grid gap-16 py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
-        {/* Main column */}
-        <div className="space-y-20 lg:col-span-7 xl:col-span-8">
+      <div className="container-site grid gap-20 py-20 lg:grid-cols-12 lg:gap-14 lg:py-28">
+        <div className="space-y-24 lg:col-span-7">
           <section aria-labelledby="overview-heading">
-            <h2 id="overview-heading" className="font-display text-4xl text-forest sm:text-5xl">
-              Overview
+            <p className="eyebrow">The journey</p>
+            <h2 id="overview-heading" className="display-md mt-6 text-forest">
+              {pkg.summary}
             </h2>
-            <div className="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-charcoal">
+            <div className="mt-8 space-y-4 text-[1rem] leading-relaxed text-stone">
               {pkg.overview.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </div>
-            <p className="mt-6 rounded-md border border-line bg-white/70 px-4 py-3 text-[0.875rem] text-stone">
-              Sample itinerary — not a fixed departure. Pricing depends on your dates, hotels and group size and is shared in a personalised quotation.
-            </p>
+            <ul className="mt-10 grid gap-x-8 sm:grid-cols-2">
+              {pkg.highlights.map((h, i) => (
+                <li key={h} className="flex gap-4 border-t border-line py-4 text-[0.9375rem]">
+                  <span className="meta mt-1 text-olive">{String(i + 1).padStart(2, "0")}</span>
+                  {h}
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section aria-label="Photo gallery">
             <ImageGallery images={pkg.gallery} title={pkg.name} />
           </section>
 
-          <section aria-labelledby="highlights-heading">
-            <h2 id="highlights-heading" className="font-display text-4xl text-forest sm:text-5xl">
-              Journey highlights
-            </h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {pkg.highlights.map((h) => (
-                <li key={h} className="flex gap-3 rounded-card border border-line bg-white/70 p-5">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-olive" aria-hidden="true" />
-                  <span>{h}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
           <section aria-labelledby="itinerary-heading">
-            <SectionHeading id="itinerary-heading" title="Day-by-day itinerary" intro="A suggested pace. We adjust every day to suit you." />
-            <div className="mt-8">
+            <p className="eyebrow">Day by day</p>
+            <h2 id="itinerary-heading" className="display-md mt-6 text-forest">
+              A suggested itinerary
+            </h2>
+            <p className="mt-4 max-w-lg text-stone">A sample pace — every day can be adjusted to suit you.</p>
+            <div className="mt-10">
               <ItineraryAccordion days={pkg.itinerary} />
             </div>
           </section>
 
-          <section aria-labelledby="inclusions-heading" className="grid gap-10 sm:grid-cols-2">
+          <section aria-labelledby="inclusions-heading" className="grid gap-12 sm:grid-cols-2">
             <div>
-              <h2 id="inclusions-heading" className="font-display text-3xl text-forest">
+              <h2 id="inclusions-heading" className="font-display text-[1.9rem] text-forest">
                 Typically included
               </h2>
-              <ul className="mt-5 space-y-3">
+              <ul className="mt-6 divide-y divide-line border-y border-line text-[0.9375rem]">
                 {pkg.inclusions.map((i) => (
-                  <li key={i} className="flex gap-3">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-olive" aria-hidden="true" />
+                  <li key={i} className="py-3">
                     {i}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h2 className="font-display text-3xl text-forest">Not included</h2>
-              <ul className="mt-5 space-y-3 text-stone">
+              <h2 className="font-display text-[1.9rem] text-forest">Not included</h2>
+              <ul className="mt-6 divide-y divide-line border-y border-line text-[0.9375rem] text-stone">
                 {pkg.exclusions.map((i) => (
-                  <li key={i} className="flex gap-3">
-                    <Minus className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
+                  <li key={i} className="py-3">
                     {i}
                   </li>
                 ))}
               </ul>
             </div>
-            <p className="text-[0.8125rem] text-stone sm:col-span-2">Final inclusions are confirmed in writing in your quotation.</p>
-          </section>
-
-          <section aria-labelledby="info-heading" className="grid gap-10 sm:grid-cols-2">
-            <div>
-              <h2 id="info-heading" className="font-display text-3xl text-forest">
-                Travel information
-              </h2>
-              <dl className="mt-5 divide-y divide-line border-y border-line">
-                {pkg.travelInfo.map((t) => (
-                  <div key={t.label} className="flex justify-between gap-6 py-3 text-[0.9375rem]">
-                    <dt className="text-stone">{t.label}</dt>
-                    <dd className="text-right text-charcoal">{t.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div>
-              <h2 className="font-display text-3xl text-forest">Make it yours</h2>
-              <ul className="mt-5 space-y-3">
-                {pkg.customisation.map((c) => (
-                  <li key={c} className="flex gap-3">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-olive" aria-hidden="true" />
-                    {c}
-                  </li>
-                ))}
-              </ul>
-              <QuoteLink slug={pkg.slug} variant="secondary" className="mt-7">
-                Request a Quote
-              </QuoteLink>
-            </div>
+            <p className="text-[0.8125rem] text-stone sm:col-span-2">
+              This is a sample journey, not a fixed departure. Final inclusions and pricing are confirmed in your personalised quotation.
+            </p>
           </section>
         </div>
 
-        {/* Sticky enquiry card */}
-        <aside id="enquire" className="scroll-mt-28 lg:col-span-5 xl:col-span-4" aria-labelledby="enquire-heading">
-          <div className="rounded-card border border-line bg-white p-6 shadow-soft sm:p-8 lg:sticky lg:top-28">
-            <h2 id="enquire-heading" className="font-display text-3xl text-forest">
-              Request a Quote
+        <aside id="enquire" className="scroll-mt-28 lg:col-span-5 lg:col-start-8 xl:col-span-4 xl:col-start-9" aria-labelledby="enquire-heading">
+          <div className="border border-line bg-white p-7 sm:p-9 lg:sticky lg:top-32">
+            <p className="meta text-olive">Customisable itinerary</p>
+            <h2 id="enquire-heading" className="mt-3 font-display text-[2.1rem] text-forest">
+              Request a quote
             </h2>
-            <p className="mt-2 text-[0.9375rem] text-stone">Customisable itinerary · Reply by email</p>
-            <div className="mt-6">
+            <div className="mt-7">
               <PackageEnquiryForm packageName={pkg.name} packageSlug={pkg.slug} />
             </div>
-            <div className="mt-6 border-t border-line pt-6">
+            <div className="mt-7 border-t border-line pt-7">
               <WhatsAppButton context={context} label="Ask on WhatsApp" variant="secondary" className="w-full" />
             </div>
           </div>
         </aside>
       </div>
 
-      <FaqSection items={pkg.faqs} title="About this journey" eyebrow="Questions" className="bg-sand/45" />
-
       {related.length > 0 && (
-        <section className="py-24 lg:py-32" aria-labelledby="related-heading">
+        <section className="border-t border-line bg-sand/40 py-24 lg:py-32" aria-labelledby="related-heading">
           <div className="container-site">
-            <SectionHeading
-              id="related-heading"
-              eyebrow="You may also like"
-              title="Related journeys"
-              action={
-                <Link href="/packages" className="font-semibold text-olive hover:underline">
-                  View all journeys →
-                </Link>
-              }
-            />
-            <ul className="mt-12 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <p className="eyebrow">You may also like</p>
+                <h2 id="related-heading" className="display-md mt-6 text-forest">
+                  Related journeys
+                </h2>
+              </div>
+              <Link href="/packages" className="group inline-flex items-center gap-2.5 text-[0.875rem] font-semibold text-forest">
+                <span className="link-line">All journeys</span> <Arrow />
+              </Link>
+            </div>
+            <ul className="mt-14 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
                 <li key={p.slug}>
-                  <PackageCard pkg={p} />
+                  <PackageCard pkg={p} summary={false} />
                 </li>
               ))}
             </ul>

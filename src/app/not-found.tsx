@@ -12,8 +12,8 @@ export default function NotFound() {
     <section className="flex min-h-[80svh] items-center bg-ivory pt-28 pb-20">
       <div className="container-site max-w-2xl text-center">
         <KhejriMark className="mx-auto h-14 w-14 text-olive" />
-        <p className="eyebrow mt-8">Error 404</p>
-        <h1 className="mt-4 font-display text-5xl text-forest sm:text-6xl">This path leads into the desert.</h1>
+        <p className="eyebrow eyebrow-plain mt-8">Error 404</p>
+        <h1 className="display-lg mt-6 text-forest">This path leads into the desert.</h1>
         <p className="mx-auto mt-5 max-w-md text-lg text-stone">The page you&rsquo;re looking for may have moved. Let&rsquo;s find your way back.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/">Back to home</ButtonLink>
@@ -23,8 +23,7 @@ export default function NotFound() {
         </div>
         <ul className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.9375rem]">
           {[
-            ["Destinations", "/destinations"],
-            ["Experiences", "/experiences"],
+            ["Our Story", "/about"],
             ["Plan Your Trip", "/plan-your-trip"],
             ["Contact", "/contact"],
           ].map(([l, h]) => (

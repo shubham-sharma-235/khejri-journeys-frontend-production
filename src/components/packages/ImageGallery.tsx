@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { ImageAsset } from "@/types/travel";
@@ -43,12 +43,10 @@ export function ImageGallery({ images, title }: { images: ImageAsset[]; title: s
     <>
       <ul className="grid gap-3 md:grid-cols-12 md:grid-rows-2">
         {images.slice(0, 3).map((img, i) => (
-          <li key={img.src} className={cn("relative overflow-hidden rounded-card bg-sand", layout[i])}>
+          <li key={img.src} className={cn("relative overflow-hidden bg-sand", layout[i])}>
             <button type="button" onClick={() => open(i)} className="group block h-full w-full" aria-label={`View larger: ${img.alt}`}>
-              <Image
-                src={img.src}
-                alt={img.alt}
-                fill
+              <Photo
+                image={img}
                 sizes={i === 0 ? "(min-width: 768px) 55vw, 100vw" : "(min-width: 768px) 40vw, 100vw"}
                 className="object-cover transition-transform duration-[1.2s] ease-(--ease-premium) group-hover:scale-[1.04] motion-reduce:transition-none"
               />
@@ -74,7 +72,7 @@ export function ImageGallery({ images, title }: { images: ImageAsset[]; title: s
             </button>
             <figure className="relative flex w-full max-w-6xl flex-1 flex-col">
               <div className="relative flex-1">
-                <Image src={images[index].src} alt={images[index].alt} fill sizes="100vw" className="object-contain" />
+                <Photo image={images[index]} sizes="100vw" className="object-contain" />
               </div>
               <figcaption className="mt-4 text-center text-[0.9rem] text-ivory/85">
                 {images[index].alt} <span className="text-ivory/60">· {index + 1} / {images.length}</span>

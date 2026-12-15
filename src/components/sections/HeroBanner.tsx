@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
+import { Photo } from "@/components/ui/Photo";
 import type { ImageAsset } from "@/types/travel";
 import { cn } from "@/lib/utils";
 
@@ -13,38 +13,42 @@ type Props = {
   top?: ReactNode;
   /** Extra content under the actions */
   footer?: ReactNode;
+  /** Small caption in the corner, e.g. the photo's location */
+  caption?: ReactNode;
   size?: "full" | "large" | "medium";
-  align?: "left" | "center";
   className?: string;
 };
 
 /**
- * Full-bleed photographic hero. The image is preloaded (LCP) and fills a
- * fixed-ratio box, so nothing shifts while it loads.
+ * Full-bleed photographic hero with a slow settle-in zoom. The image is
+ * preloaded (LCP) and fills a fixed box, so nothing shifts while it loads.
  */
-export function HeroBanner({ image, title, eyebrow, intro, actions, top, footer, size = "large", align = "left", className }: Props) {
+export function HeroBanner({ image, title, eyebrow, intro, actions, top, footer, caption, size = "large", className }: Props) {
   return (
     <section
       className={cn(
-        "on-dark relative isolate flex overflow-hidden bg-forest text-ivory",
-        size === "full" && "min-h-[100svh] items-end",
-        size === "large" && "min-h-[78svh] items-end lg:min-h-[86svh]",
-        size === "medium" && "min-h-[62svh] items-end",
+        "on-dark relative isolate flex items-end overflow-hidden bg-forest-deep text-ivory",
+        size === "full" && "min-h-[100svh]",
+        size === "large" && "min-h-[82svh] lg:min-h-[88svh]",
+        size === "medium" && "min-h-[64svh] lg:min-h-[70svh]",
         className,
       )}
     >
-      <Image src={image.src} alt={image.alt} fill preload sizes="100vw" className="-z-20 object-cover" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal/80 via-charcoal/25 to-charcoal/35" aria-hidden="true" />
-      <div className={cn("container-site w-full pt-36 pb-16 sm:pb-20 lg:pb-24", align === "center" && "text-center")}>
-        {top && <div className="mb-8">{top}</div>}
-        <div className={cn("max-w-3xl", align === "center" && "mx-auto")}>
-          {eyebrow && <p className="mb-5 text-[0.875rem] font-semibold tracking-[0.04em] text-sage">{eyebrow}</p>}
-          <h1 className="font-display text-[3.1rem] leading-[0.98] font-medium text-ivory sm:text-7xl lg:text-[5.75rem]">{title}</h1>
-          {intro && <div className="mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-ivory/90 sm:text-lg">{intro}</div>}
-          {actions && <div className={cn("mt-9 flex flex-wrap gap-3", align === "center" && "justify-center")}>{actions}</div>}
+      <div className="hero-zoom absolute inset-0 -z-20">
+        <Photo image={image} preload sizes="100vw" className="object-cover" />
+      </div>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-charcoal/85 via-charcoal/30 to-charcoal/40" aria-hidden="true" />
+      <div className="container-site w-full pt-40 pb-16 sm:pb-20 lg:pb-24">
+        {top && <div className="mb-10">{top}</div>}
+        <div className="max-w-4xl">
+          {eyebrow && <p className="eyebrow mb-7 text-sand">{eyebrow}</p>}
+          <h1 className={cn("text-ivory", size === "full" ? "display-xl" : "display-lg")}>{title}</h1>
+          {intro && <div className="mt-7 max-w-lg text-[1.0625rem] leading-relaxed text-ivory/85">{intro}</div>}
+          {actions && <div className="mt-10 flex flex-wrap gap-3">{actions}</div>}
         </div>
         {footer}
       </div>
+      {caption && <p className="meta absolute right-5 bottom-6 hidden text-ivory/70 md:block lg:right-[4.5rem]">{caption}</p>}
     </section>
   );
 }

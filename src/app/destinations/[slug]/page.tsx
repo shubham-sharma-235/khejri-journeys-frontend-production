@@ -29,6 +29,8 @@ export async function generateMetadata({ params }: PageProps<"/destinations/[slu
     description: `${d.intro} Plan a private, customised trip to ${d.name} with Khejri Journeys.`,
     path: `/destinations/${d.slug}`,
     image: d.image,
+    // Hidden section: not linked anywhere and kept out of search for now
+    noIndex: true,
   });
 }
 
@@ -75,7 +77,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
             </div>
           </div>
           <aside className="lg:col-span-4 lg:col-start-9" aria-label={`${d.name} at a glance`}>
-            <dl className="space-y-6 rounded-card bg-sand/60 p-7">
+            <dl className="space-y-6 bg-sand/60 p-7">
               <div>
                 <dt className="flex items-center gap-2 text-[0.8125rem] font-semibold text-olive">
                   <Clock className="h-4 w-4" aria-hidden="true" /> Suggested stay
@@ -174,7 +176,7 @@ export default async function DestinationPage({ params }: PageProps<"/destinatio
           <ul className="mt-10 grid gap-4 sm:grid-cols-3">
             {others.map((o) => (
               <li key={o.slug}>
-                <DestinationCard destination={o} aspect="aspect-[4/5]" showTagline={false} />
+                <DestinationCard destination={o} href={`/destinations/${o.slug}`} aspect="aspect-[4/5]" />
               </li>
             ))}
           </ul>

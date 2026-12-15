@@ -78,8 +78,8 @@ export function PackageFilters({ packages, destinationOptions }: Props) {
               aria-pressed={active}
               onClick={() => setParam("category", value)}
               className={cn(
-                "shrink-0 rounded-full border px-4 py-2 text-[0.875rem] font-medium transition-colors",
-                active ? "border-forest bg-forest text-ivory" : "border-line bg-white/70 text-charcoal hover:border-olive",
+                "shrink-0 border px-4 py-2.5 text-[0.8125rem] font-semibold tracking-[0.02em] transition-colors duration-300",
+                active ? "border-forest bg-forest text-ivory" : "border-line bg-transparent text-charcoal hover:border-forest",
               )}
             >
               {label}
@@ -94,15 +94,15 @@ export function PackageFilters({ packages, destinationOptions }: Props) {
           onClick={() => setShowMobile((s) => !s)}
           aria-expanded={showMobile}
           aria-controls="package-filter-panel"
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-[0.875rem] font-semibold"
+          className="inline-flex items-center gap-2 border border-line bg-white px-4 py-2.5 text-[0.875rem] font-semibold"
         >
-          <SlidersHorizontal className="h-4 w-4" aria-hidden="true" /> Filters {activeCount > 0 && <span className="rounded-full bg-olive px-2 text-[0.75rem] text-white">{activeCount}</span>}
+          <SlidersHorizontal className="h-4 w-4" aria-hidden="true" /> Filters {activeCount > 0 && <span className="bg-olive px-2 text-[0.75rem] text-white">{activeCount}</span>}
         </button>
       </div>
 
       <div
         id="package-filter-panel"
-        className={cn("mt-6 grid gap-4 rounded-card border border-line bg-white/70 p-5 sm:grid-cols-2 lg:grid lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:items-end", showMobile ? "grid" : "hidden")}
+        className={cn("mt-6 grid gap-4 border-y border-line py-6 sm:grid-cols-2 lg:grid lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:items-end", showMobile ? "grid" : "hidden")}
       >
         <Field id="f-q" label="Search by name">
           <div className="relative">
@@ -153,18 +153,18 @@ export function PackageFilters({ packages, destinationOptions }: Props) {
           type="button"
           onClick={clearAll}
           disabled={activeCount === 0}
-          className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full px-4 text-[0.875rem] font-semibold text-olive transition-opacity hover:underline disabled:opacity-40"
+          className="inline-flex h-12 items-center justify-center gap-1.5 px-4 text-[0.875rem] font-semibold text-olive transition-opacity hover:underline disabled:opacity-40"
         >
           <X className="h-4 w-4" aria-hidden="true" /> Clear
         </button>
       </div>
 
-      <p className="mt-8 text-[0.9375rem] text-stone" role="status" aria-live="polite">
+      <p className="meta mt-10 text-stone" role="status" aria-live="polite">
         {results.length === packages.length ? `Showing all ${results.length} journeys` : `${results.length} of ${packages.length} journeys match your filters`}
       </p>
 
       {results.length > 0 ? (
-        <ul className="mt-8 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-x-8 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((p) => (
             <li key={p.slug}>
               <PackageCard pkg={p} headingLevel="h2" />

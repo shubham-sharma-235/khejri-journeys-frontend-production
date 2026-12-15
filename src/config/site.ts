@@ -47,70 +47,40 @@ export type NavItem = {
 };
 
 export const mainNav: NavItem[] = [
-  { label: "Home", href: "/" },
   {
-    label: "Packages",
+    label: "Journeys",
     href: "/packages",
     children: [
       { label: "All journeys", href: "/packages" },
-      { label: "Rajasthan Tours", href: "/packages?category=rajasthan-tours" },
+      { label: "Rajasthan", href: "/packages?category=rajasthan-tours" },
       { label: "Golden Triangle", href: "/packages?category=golden-triangle-tours" },
-      { label: "Luxury Journeys", href: "/packages?category=luxury-journeys" },
-      { label: "Wildlife and Nature", href: "/packages?category=wildlife-and-nature" },
-      { label: "Spiritual Journeys", href: "/packages?category=spiritual-journeys" },
+      { label: "Luxury", href: "/packages?category=luxury-journeys" },
+      { label: "Wildlife and nature", href: "/packages?category=wildlife-and-nature" },
+      { label: "Spiritual", href: "/packages?category=spiritual-journeys" },
     ],
   },
-  {
-    label: "Destinations",
-    href: "/destinations",
-    children: [
-      { label: "All destinations", href: "/destinations" },
-      { label: "Jaipur", href: "/destinations/jaipur" },
-      { label: "Udaipur", href: "/destinations/udaipur" },
-      { label: "Jodhpur", href: "/destinations/jodhpur" },
-      { label: "Jaisalmer", href: "/destinations/jaisalmer" },
-      { label: "Agra", href: "/destinations/agra" },
-      { label: "Kerala", href: "/destinations/kerala" },
-    ],
-  },
-  {
-    label: "Experiences",
-    href: "/experiences",
-    children: [
-      { label: "All experiences", href: "/experiences" },
-      { label: "Travel services", href: "/services" },
-    ],
-  },
-  {
-    label: "About Us",
-    href: "/about",
-    children: [
-      { label: "Our story", href: "/about" },
-      { label: "Travel services", href: "/services" },
-      { label: "FAQs", href: "/faq" },
-    ],
-  },
+  { label: "Our Story", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
+/*
+ * Destination pages (/destinations, /destinations/[slug]) still exist but are
+ * intentionally NOT linked anywhere, excluded from the sitemap and set to
+ * noindex. To bring them back, add them to mainNav/footerNav and sitemap.ts.
+ */
+
 export const footerNav = {
   explore: [
-    { label: "Travel Packages", href: "/packages" },
-    { label: "Destinations", href: "/destinations" },
-    { label: "Experiences", href: "/experiences" },
-    { label: "Travel Services", href: "/services" },
+    { label: "All journeys", href: "/packages" },
     { label: "Plan Your Trip", href: "/plan-your-trip" },
-  ],
-  company: [
-    { label: "About Us", href: "/about" },
+    { label: "Our Story", href: "/about" },
     { label: "Contact", href: "/contact" },
-    { label: "FAQs", href: "/faq" },
   ],
   legal: [
-    { label: "Privacy Policy", href: "/privacy-policy" },
-    { label: "Terms and Conditions", href: "/terms-and-conditions" },
-    { label: "Cancellation Policy", href: "/cancellation-policy" },
-    { label: "Cookie Policy", href: "/cookie-policy" },
+    { label: "Privacy", href: "/privacy-policy" },
+    { label: "Terms", href: "/terms-and-conditions" },
+    { label: "Cancellations", href: "/cancellation-policy" },
+    { label: "Cookies", href: "/cookie-policy" },
   ],
 };
 
@@ -118,11 +88,4 @@ export const footerNav = {
  * Routes whose first section is a full-bleed photograph. The header sits
  * transparently over these until the visitor scrolls.
  */
-export const overlayHeaderRoutes = [
-  /^\/$/,
-  /^\/packages(\/[^/]+)?$/,
-  /^\/destinations(\/[^/]+)?$/,
-  /^\/experiences$/,
-  /^\/services$/,
-  /^\/about$/,
-];
+export const overlayHeaderRoutes = [/^\/$/, /^\/packages(\/[^/]+)?$/, /^\/destinations(\/[^/]+)?$/, /^\/about$/];

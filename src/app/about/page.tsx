@@ -1,10 +1,8 @@
-import Image from "next/image";
-import { HeartHandshake, Leaf, MapPinned, Route } from "lucide-react";
 import { HeroBanner } from "@/components/sections/HeroBanner";
 import { CTABanner } from "@/components/sections/CTABanner";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
+import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/motion/Reveal";
 import { KhejriMark } from "@/components/brand/Logo";
 import { WhatsAppButton } from "@/components/whatsapp/WhatsAppButton";
@@ -12,7 +10,7 @@ import { img } from "@/data/images";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "About Us — A Jaipur-Based Travel Agency",
+  title: "Our Story — A Jaipur-Based Travel Agency",
   description:
     "Khejri Journeys is a Jaipur-based travel agency planning private, personalised journeys through Rajasthan and India with a local perspective.",
   path: "/about",
@@ -21,14 +19,14 @@ export const metadata = buildMetadata({
 
 /*
  * NOTE: No founder names, founding year, history or achievements are stated
- * here. Add verified details in the "Our story" section once confirmed.
+ * here. Add verified details once confirmed.
  */
 
-const principles = [
-  { icon: Leaf, title: "Rooted, not rushed", text: "We'd rather you see fewer places well than many places in a hurry." },
-  { icon: MapPinned, title: "Local by nature", text: "Our home is Jaipur. We plan journeys through places we know first-hand." },
-  { icon: HeartHandshake, title: "Respectful travel", text: "We favour experiences that are fair to the people and places you visit." },
-  { icon: Route, title: "Yours alone", text: "Every journey is private and designed for the people taking it." },
+const steps = [
+  ["Listen", "Tell us your dates, interests, travel style — and anything you'd rather avoid."],
+  ["Design", "We suggest a route, hotels and experiences, with a clear personalised quotation."],
+  ["Refine", "We adjust it together until it feels right. No obligation until you confirm."],
+  ["Travel", "Your driver and guides take care of the details. We stay close throughout."],
 ];
 
 export default function AboutPage() {
@@ -38,127 +36,78 @@ export default function AboutPage() {
     <>
       <HeroBanner
         image={img("about-hero")}
-        top={<Breadcrumbs items={[{ name: "About Us", href: "/about" }]} tone="light" />}
-        eyebrow="About Khejri Journeys"
-        title="Rooted in Rajasthan. Inspired by India."
+        top={<Breadcrumbs items={[{ name: "Our Story", href: "/about" }]} tone="light" />}
+        eyebrow="Our story"
+        title={
+          <>
+            Rooted in Rajasthan.
+            <br />
+            <span className="italic">Inspired by India.</span>
+          </>
+        }
       />
 
-      <section className="py-24 lg:py-36" aria-labelledby="story-heading">
-        <div className="container-site grid items-center gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+      <section className="py-28 lg:py-40" aria-labelledby="story-heading">
+        <div className="container-site grid items-center gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-5">
             <KhejriMark className="h-10 w-10 text-olive" />
-            <p className="eyebrow mt-6">Our story</p>
-            <h2 id="story-heading" className="mt-4 font-display text-5xl leading-[1.04] text-forest sm:text-6xl">
-              Named after a tree that holds the desert together.
+            <h2 id="story-heading" className="display-md mt-8 text-forest">
+              Named after a tree that <span className="italic">holds the desert together.</span>
             </h2>
-            <div className="mt-7 space-y-4 text-[1.0625rem] leading-relaxed text-stone">
+            <div className="mt-8 space-y-4 text-[1rem] leading-relaxed text-stone">
               <p>
-                The khejri is Rajasthan&rsquo;s state tree. It grows where little else will, its deep roots holding the soil and its
-                canopy offering shade to travellers, animals and villages alike.
+                The khejri is Rajasthan&rsquo;s state tree. It grows where little else will — its deep roots hold the soil, and its canopy
+                gives shade to travellers, animals and villages alike.
               </p>
               <p>
-                We chose its name because it reflects how we want to work: deeply rooted in Rajasthan, generous with what we know,
-                and quietly dependable for the people who travel with us.
-              </p>
-              <p>
-                Khejri Journeys is based in Jaipur. From here we plan private journeys across Rajasthan and India for travellers from
-                around the world, as well as from within India.
+                That is how we want to work: deeply rooted in Rajasthan, generous with what we know, and quietly dependable for everyone who
+                travels with us. From our home in Jaipur, we plan private journeys across Rajasthan and India.
               </p>
             </div>
           </div>
-          <Reveal className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand lg:col-span-5 lg:col-start-8">
-            <Image src={story.src} alt={story.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          <Reveal className="relative aspect-[4/5] overflow-hidden bg-sand lg:col-span-6 lg:col-start-7">
+            <Photo image={story} sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </Reveal>
         </div>
       </section>
 
-      <section className="bg-sage/50 py-24 lg:py-32" aria-labelledby="philosophy-heading">
-        <div className="container-site">
-          <SectionHeading id="philosophy-heading" eyebrow="Our philosophy" title="Travel that leaves you, and the places you visit, better." align="center" />
-          <ul className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {principles.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 0.06} className="text-center">
-                <p.icon className="mx-auto h-8 w-8 text-olive" strokeWidth={1.3} aria-hidden="true" />
-                <h3 className="mt-5 font-display text-[1.75rem] text-forest">{p.title}</h3>
-                <p className="mt-2 text-stone">{p.text}</p>
-              </Reveal>
+      <section className="bg-sand/40 py-28 lg:py-36" aria-labelledby="approach-heading">
+        <div className="container-site grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">How we work</p>
+            <h2 id="approach-heading" className="display-md mt-6 text-forest">
+              Four steps to a journey that is yours
+            </h2>
+            <div className="relative mt-12 hidden aspect-[4/3] overflow-hidden bg-sand lg:block">
+              <Photo image={approach} sizes="40vw" className="object-cover" />
+            </div>
+          </div>
+          <ol className="lg:col-span-6 lg:col-start-7">
+            {steps.map(([t, d], i) => (
+              <li key={t} className="grid grid-cols-[4rem_1fr] gap-4 border-t border-line py-9 last:border-b">
+                <span className="font-display text-[2.5rem] leading-none text-olive italic">{i + 1}</span>
+                <div>
+                  <h3 className="font-display text-[1.9rem] leading-none text-forest">{t}</h3>
+                  <p className="mt-3 max-w-md text-stone">{d}</p>
+                </div>
+              </li>
             ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="py-24 lg:py-36" aria-labelledby="approach-heading">
-        <div className="container-site grid items-center gap-14 lg:grid-cols-12">
-          <Reveal className="relative aspect-[16/11] overflow-hidden rounded-card bg-sand lg:col-span-6">
-            <Image src={approach.src} alt={approach.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          </Reveal>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <p className="eyebrow">Our approach</p>
-            <h2 id="approach-heading" className="mt-4 font-display text-5xl text-forest">
-              How we plan your journey
-            </h2>
-            <ol className="mt-8 space-y-6">
-              {[
-                ["Listen", "You tell us about your dates, interests, travel style and anything you'd like to avoid."],
-                ["Design", "We suggest a route, hotels and experiences, explained clearly with a personalised quotation."],
-                ["Refine", "We adjust the plan together until it feels right. No obligation until you confirm."],
-                ["Travel", "Your driver and guides take care of the details, and we stay in touch throughout."],
-              ].map(([t, d], i) => (
-                <li key={t} className="flex gap-5">
-                  <span className="font-display text-3xl text-olive">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="font-display text-2xl text-forest">{t}</h3>
-                    <p className="mt-1 text-stone">{d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-sand/45 py-24 lg:py-32" aria-labelledby="why-heading">
-        <div className="container-site grid gap-14 lg:grid-cols-2">
-          <div>
-            <SectionHeading id="why-heading" eyebrow="Why travel with us" title="Local expertise, personal planning." />
-          </div>
-          <div className="grid gap-10 sm:grid-cols-2">
-            <div>
-              <h3 className="font-display text-[1.75rem] text-forest">Local expertise</h3>
-              <p className="mt-2 text-stone">
-                Being based in Jaipur means we know the roads, the seasons, the quieter hours at busy sights and the people who make a
-                place special.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-display text-[1.75rem] text-forest">Personalised planning</h3>
-              <p className="mt-2 text-stone">
-                No two journeys are the same. Your itinerary is built around you — and remains flexible once you&rsquo;re on the
-                road.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-display text-[1.75rem] text-forest">Private throughout</h3>
-              <p className="mt-2 text-stone">Your own car, driver and guides, travelling at your own pace.</p>
-            </div>
-            <div>
-              <h3 className="font-display text-[1.75rem] text-forest">Clear communication</h3>
-              <p className="mt-2 text-stone">Simple English, transparent inclusions and an easy line to us on WhatsApp.</p>
-            </div>
-          </div>
+          </ol>
         </div>
       </section>
 
       <CTABanner
-        title="Let's plan something meaningful."
+        eyebrow="Begin"
+        title={
+          <>
+            Let&rsquo;s plan something <span className="italic">meaningful.</span>
+          </>
+        }
         text="Tell us a little about the journey you're imagining."
         actions={
           <>
-            <ButtonLink href="/plan-your-trip" variant="light" size="lg">
+            <ButtonLink href="/plan-your-trip" variant="light" size="lg" arrow>
               Plan Your Trip
-            </ButtonLink>
-            <ButtonLink href="/contact" variant="outline-light" size="lg">
-              Contact Us
             </ButtonLink>
             <WhatsAppButton variant="outline-light" size="lg" fallback="hide" />
           </>

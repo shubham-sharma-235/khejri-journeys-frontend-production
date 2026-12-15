@@ -25,7 +25,7 @@ Nothing on this list was invented for the website. Each item is either hidden un
 
 ## 3. Services and FAQ answers (provisional)
 
-Confirm that Khejri Journeys actually provides each of these, then edit `src/data/services.ts` and `src/data/faqs.ts`:
+The Services page has been removed, but the FAQ answers and journey inclusions still describe these services. Confirm each one, then edit `src/data/faqs.ts` and `src/data/packages.ts`:
 
 - [ ] Private air-conditioned car with driver
 - [ ] Airport **and** railway station transfers, including flight tracking
@@ -35,7 +35,6 @@ Confirm that Khejri Journeys actually provides each of these, then edit `src/dat
 - [ ] Domestic flights and trains arranged where useful
 - [ ] Trip support on WhatsApp during the journey
 - [ ] Special-interest tours (photography, textiles, architecture, birdwatching)
-- [ ] Luxury train experiences (linked from the homepage tile; currently routed to the planner)
 
 ## 4. Sample packages (`src/data/packages.ts`)
 
@@ -55,7 +54,11 @@ Facts are general and well established, but please check:
 - [ ] Taj Mahal Friday closure.
 - [ ] Suggested durations.
 
-## 6. About page (`src/app/about/page.tsx`)
+## 6. Hidden destination pages
+
+- [ ] Decide whether and when to bring back `/destinations` (see README → Current scope). The content in `src/data/destinations.ts` still needs fact-checking either way.
+
+## 6b. About page (`src/app/about/page.tsx`)
 
 - [ ] Optional: founder or team names, founding year, and the agency's real story. Only add verified facts.
 - [ ] Any registrations or memberships (for example Ministry of Tourism approval, or state tourism or industry associations), but **only** if they are held and current.
@@ -98,7 +101,8 @@ When everything is complete, set `NEXT_PUBLIC_LEGAL_APPROVED=true` and `NEXT_PUB
 
 ## 9. Photography
 
-- [ ] Replace the 81 placeholder images listed in `src/data/image-manifest.json` with licensed photographs. Each entry has a shot brief. Set `"placeholder": false` after each replacement.
+- [ ] The site currently shows **dummy stock photos hotlinked from Freepik**, for judging the look only. They are not licensed for production use as hotlinks. Either license and download them through your Freepik plan, or replace them with your own photography.
+- [ ] Replace the 56 image slots listed in `src/data/image-manifest.json` with licensed photographs. Each entry has a shot brief. Remove the `dummy` entry and set `"placeholder": false` after each replacement, and update `alt` to describe the final photo.
 - [ ] Use model releases for any identifiable people.
 - [ ] Record credits where the licence requires them.
 

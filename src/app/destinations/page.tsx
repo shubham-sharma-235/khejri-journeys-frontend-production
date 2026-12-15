@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { HeroBanner } from "@/components/sections/HeroBanner";
@@ -18,6 +18,8 @@ export const metadata = buildMetadata({
     "Explore Jaipur, Udaipur, Jodhpur, Jaisalmer, Pushkar, Ranthambore, Agra, Delhi, Varanasi and Kerala — and plan a private journey that brings them together.",
   path: "/destinations",
   image: img("page-destinations"),
+  // Hidden section: not linked anywhere and kept out of search for now
+  noIndex: true,
 });
 
 export default function DestinationsPage() {
@@ -40,11 +42,10 @@ export default function DestinationsPage() {
               <li key={d.slug}>
                 <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
                   <Reveal className={cn("lg:col-span-7", flip && "lg:order-2 lg:col-start-6")}>
-                    <Link href={`/destinations/${d.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded-card bg-sand" tabIndex={-1} aria-hidden="true">
-                      <Image
-                        src={d.image.src}
+                    <Link href={`/destinations/${d.slug}`} className="group relative block aspect-[4/3] overflow-hidden bg-sand" tabIndex={-1} aria-hidden="true">
+                      <Photo
+                        image={d.image}
                         alt=""
-                        fill
                         sizes="(min-width: 1024px) 58vw, 100vw"
                         className="object-cover transition-transform duration-[1.2s] ease-(--ease-premium) group-hover:scale-[1.04] motion-reduce:transition-none"
                       />

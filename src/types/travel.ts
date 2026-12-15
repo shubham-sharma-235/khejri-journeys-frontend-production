@@ -20,6 +20,8 @@ export type ImageAsset = {
   /** Art-direction brief for the photographer / stock search */
   brief?: string;
   credit?: string;
+  /** Hosted dummy photo (loaded directly from the stock CDN) */
+  remote?: boolean;
 };
 
 export type PackageCategory =

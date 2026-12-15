@@ -7,7 +7,7 @@ type BuildMetadataInput = {
   title: string;
   description: string;
   path: string;
-  image?: { src: string; alt: string; width?: number; height?: number };
+  image?: { src: string; alt: string; width?: number; height?: number; remote?: boolean };
   /** Use the title exactly as given, without the brand suffix */
   absoluteTitle?: boolean;
   noIndex?: boolean;
@@ -19,7 +19,8 @@ export function absoluteUrl(path: string): string {
 }
 
 export function buildMetadata({ title, description, path, image, absoluteTitle, noIndex, type = "website" }: BuildMetadataInput): Metadata {
-  const ogImage = image ?? { src: siteConfig.defaultOgImage, alt: siteConfig.name, width: 1200, height: 630 };
+  // Hosted dummy photos are never used for social cards
+  const ogImage = image && !image.remote ? image : { src: siteConfig.defaultOgImage, alt: siteConfig.name, width: 1200, height: 630 };
   const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
